@@ -3,13 +3,13 @@
 
 [build]
   # Build command and directory
-  command = "npm run build"
+  command = "npm run build:german"
   publish = "build"
-  
-  # Node.js version
-  environment = { NODE_VERSION = "18.17.0" }
 
 [build.environment]
+  # Node.js version
+  NODE_VERSION = "18.17.0"
+  
   # React build environment
   GENERATE_SOURCEMAP = "false"
   CI = "false"

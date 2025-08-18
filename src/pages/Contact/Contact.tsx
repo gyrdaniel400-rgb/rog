@@ -16,6 +16,7 @@ import { Button } from '../../design-system/components/button';
 import { PHI } from '../../constants/sacred-geometry';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { useTranslation } from 'react-i18next';
 import { trackLeadFormSubmission, trackAppointmentBooking } from '../../utils/conversions';
 import { COMPANY_PROFILE_CA } from '../../constants/companyProfile.ca';
 import { COMPANY_PROFILE_DE } from '../../constants/companyProfile.de';
@@ -677,8 +678,8 @@ const VerifyButton = styled.a`
  * secure consultation forms, and regulatory credentials.
  */
 const ContactPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
-  
+  const { i18n } = useTranslation();
+
   // Select appropriate company profile based on language
   const isGerman = i18n.language === 'de';
   const companyProfile = isGerman ? COMPANY_PROFILE_DE : COMPANY_PROFILE_CA;
