@@ -144,7 +144,7 @@ export const PremiumStatistics: React.FC<PremiumStatisticsProps> = ({
 
   const statisticsData = [
     {
-      value: '$750M+ CAD',
+      value: '£750M+',
       labelKey: 'statistics.assetsRecovered',
       icon: '💰'
     },

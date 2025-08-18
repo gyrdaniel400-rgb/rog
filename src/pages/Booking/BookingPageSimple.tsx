@@ -32,7 +32,7 @@ const trackBookingEvent = (eventName: string, parameters: Record<string, string 
       event: eventName,
       event_category: 'booking',
       event_label: 'financial_recovery_consultation',
-      currency: 'CAD',
+      currency: 'GBP',
       ...parameters
     });
   }
@@ -532,25 +532,25 @@ export const BookingPageSimple: React.FC = () => {
             "name": "Recovery Office",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "Suite 2700, 1 First Canadian Place",
-              "addressLocality": "Toronto",
-              "addressRegion": "Ontario",
-              "postalCode": "M5X 1A4",
-              "addressCountry": "CA"
+              "streetAddress": "30 St Mary Axe",
+              "addressLocality": "London",
+              "addressRegion": "London",
+              "postalCode": "EC3A 8EP",
+              "addressCountry": "GB"
             },
             "email": "contact@recovery-office.com"
           },
           "offers": {
             "@type": "Offer",
             "price": "Free Initial Consultation",
-            "priceCurrency": "CAD",
+            "priceCurrency": "GBP",
             "availability": "InStock",
             "availabilityStarts": new Date().toISOString(),
             "validFrom": new Date().toISOString()
           },
           "bookingAgent": {
             "@type": "Organization",
-            "name": "Recovery Office Canada",
+            "name": "Recovery Office",
             "url": "https://recovery-office-online.netlify.app"
           },
           "category": "Financial Recovery Services",
@@ -568,11 +568,11 @@ export const BookingPageSimple: React.FC = () => {
           <TrustSignalsContainer>
             <TrustSignals>
               <TrustItem>
-                <TrustNumber>{t('booking.trust.ciroRegulated', 'CIRO')}</TrustNumber>
+                <TrustNumber>FCA</TrustNumber>
                 <TrustLabel>Regulated Firm</TrustLabel>
               </TrustItem>
               <TrustItem>
-                <TrustNumber>$750M+ CAD</TrustNumber>
+                <TrustNumber>£750M+</TrustNumber>
                 <TrustLabel>{t('booking.trust.assetsRecovered', 'Assets Recovered')}</TrustLabel>
               </TrustItem>
               <TrustItem>
@@ -601,8 +601,8 @@ export const BookingPageSimple: React.FC = () => {
               <BenefitItem>
                 <BenefitIcon>🏛️</BenefitIcon>
                 <BenefitText>
-                  <BenefitTitle>CIRO Regulated Service</BenefitTitle>
-                  <BenefitDescription>{t('booking.benefits.ciroRegulated', 'Fully authorized financial recovery specialists')}</BenefitDescription>
+                  <BenefitTitle>FCA Regulated Service</BenefitTitle>
+                  <BenefitDescription>{t('booking.benefits.fcaRegulated', 'Fully authorized financial recovery specialists')}</BenefitDescription>
                 </BenefitText>
               </BenefitItem>
               <BenefitItem>
@@ -630,7 +630,7 @@ export const BookingPageSimple: React.FC = () => {
                 <BenefitIcon>📈</BenefitIcon>
                 <BenefitText>
                   <BenefitTitle>Proven Results</BenefitTitle>
-                  <BenefitDescription>{t('booking.benefits.proven', '$750M+ CAD recovered for clients since 2019')}</BenefitDescription>
+                  <BenefitDescription>{t('booking.benefits.proven', '£750M+ recovered for clients since 2019')}</BenefitDescription>
                 </BenefitText>
               </BenefitItem>
             </BenefitsList>
@@ -669,15 +669,15 @@ export const BookingPageSimple: React.FC = () => {
           <ComplianceSection id="booking-compliance-section">
             <ComplianceTitle>Professional Credentials & Compliance</ComplianceTitle>
             <ComplianceInfo>
-              <ComplianceText><strong>CIRO Regulated</strong> - Business Number: <strong>877332510</strong></ComplianceText>
-              <ComplianceText><strong>$750M+ CAD Recovered</strong> for clients since 2019</ComplianceText>
+              <ComplianceText><strong>FCA Regulated</strong> - Firm Reference Number: <strong>100000</strong></ComplianceText>
+              <ComplianceText><strong>£750M+ Recovered</strong> for clients since 2019</ComplianceText>
               <ComplianceText><strong>98% Client Satisfaction</strong> rate with verified reviews</ComplianceText>
             </ComplianceInfo>
             
             <ComplianceGrid>
               <ComplianceItem>
-                <ComplianceLabel>CIRO Regulated</ComplianceLabel>
-                <ComplianceValue>Authorized financial services firm</ComplianceValue>
+                <ComplianceLabel>FCA Regulated</ComplianceLabel>
+                <ComplianceValue>Authorised financial services firm</ComplianceValue>
               </ComplianceItem>
               <ComplianceItem>
                 <ComplianceLabel>GDPR Compliant</ComplianceLabel>

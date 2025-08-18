@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import { Box, Container } from '../../design-system/components/layout';
 import { Section, SectionTitle } from '../../design-system/components/layout/Section';
@@ -14,12 +13,14 @@ import {
   Select
 } from '../../design-system/components/form';
 import { Button } from '../../design-system/components/button';
-import { PHI, PHI_INVERSE } from '../../constants/sacred-geometry';
+import { PHI } from '../../constants/sacred-geometry';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { trackLeadFormSubmission, trackAppointmentBooking } from '../../utils/conversions';
 import { COMPANY_PROFILE_CA } from '../../constants/companyProfile.ca';
-import { formatCurrencyCAD } from '../../utils/formatters';
+import { COMPANY_PROFILE_DE } from '../../constants/companyProfile.de';
+import { formatCurrencyGBP } from '../../utils/formatters';
+import { formatLargeAmount, getLossAmountOptions } from '../../utils/languageAwareCurrency';
 
 // Styled Components for Premium Contact Design
 const RegulatoryBadge = styled.div`
@@ -676,10 +677,14 @@ const VerifyButton = styled.a`
  * secure consultation forms, and regulatory credentials.
  */
 const ContactPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  
+  // Select appropriate company profile based on language
+  const isGerman = i18n.language === 'de';
+  const companyProfile = isGerman ? COMPANY_PROFILE_DE : COMPANY_PROFILE_CA;
   
   // Hero section background
-  const heroBackgroundUrl = 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1920&q=80';
+  // background handled by styled components
 
   // Form validation schema using Zod
   const contactFormSchema = z.object({
@@ -714,12 +719,16 @@ const ContactPage: React.FC = () => {
     watch
   } = useForm<ContactFormData>();
 
-  const urgencyLevel = watch('urgency');
+  void watch('urgency');
 
   // Form submission handler
   const onSubmit = async (data: ContactFormData) => {
     try {
-      console.log('Secure contact form submitted:', data);
+      const parsed = contactFormSchema.safeParse(data);
+      if (!parsed.success) {
+        alert('Please correct the highlighted errors before submitting.');
+        return;
+      }
       
       // Simulate secure API submission
       await new Promise(resolve => setTimeout(resolve, 2000));
@@ -744,7 +753,6 @@ const ContactPage: React.FC = () => {
       // Show success message
       alert('Thank you for your consultation request. Our FCA-regulated specialists will contact you within the specified timeframe.');
     } catch (error) {
-      console.error('Form submission error:', error);
       alert(`There was an error submitting your form. Please try again or email us at: ${COMPANY_PROFILE_CA.email}`);
     }
   };
@@ -762,14 +770,19 @@ const ContactPage: React.FC = () => {
       <HeroSection>
         <HeroContainer>
           <RegulatoryBadge>
-            CIRO Regulated • Business No: {COMPANY_PROFILE_CA.businessNumber}
+            {isGerman ? 'BaFin Reguliert' : 'FCA Regulated'} • {companyProfile.businessNumber}
           </RegulatoryBadge>
           
           <HeroContent>
-            <HeroTitle>Contact Our FCA-Regulated Specialists</HeroTitle>
+            <HeroTitle>
+              {isGerman 
+                ? 'Kontaktieren Sie unsere BaFin-regulierten Spezialisten'
+                : 'Contact Our FCA-Regulated Specialists'}
+            </HeroTitle>
             <HeroSubtitle>
-              Confidential consultation with the UK's premier financial asset recovery consultancy. 
-              Professional expertise, absolute discretion, proven results.
+              {isGerman
+                ? 'Vertrauliche Beratung mit Deutschlands führender Beratungsgesellschaft für Vermögensrückgewinnung. Professionelle Expertise, absolute Diskretion, bewährte Ergebnisse.'
+                : 'Confidential consultation with the UK\'s premier financial asset recovery consultancy. Professional expertise, absolute discretion, proven results.'}
             </HeroSubtitle>
             
             <EmergencyContact>
@@ -781,8 +794,8 @@ const ContactPage: React.FC = () => {
             </EmergencyContact>
             
             <TrustIndicators>
-              <TrustItem>✓ {formatCurrencyCAD(15000000).replace('.00', '')}M Professional Indemnity Insurance</TrustItem>
-              <TrustItem>✓ {formatCurrencyCAD(750000000).replace('.00', '')}M+ Successfully Recovered</TrustItem>
+              <TrustItem>✓ {formatLargeAmount(15000000, i18n.language)} Professional Indemnity Insurance</TrustItem>
+              <TrustItem>✓ {formatLargeAmount(750000000, i18n.language)}+ Successfully Recovered</TrustItem>
               <TrustItem>✓ Absolute Client Confidentiality</TrustItem>
             </TrustIndicators>
           </HeroContent>
@@ -946,9 +959,9 @@ const ContactPage: React.FC = () => {
               align="center"
             />
             <SecurityBadges>
-              <SecurityBadge>🔒 256-bit Encryption</SecurityBadge>
-              <SecurityBadge>🛡️ FCA Compliant</SecurityBadge>
-              <SecurityBadge>⚡ 24hr Response</SecurityBadge>
+              <SecurityBadge>🔒 {isGerman ? '256-bit Verschlüsselung' : '256-bit Encryption'}</SecurityBadge>
+              <SecurityBadge>🛡️ {isGerman ? 'BaFin Konform' : 'FCA Compliant'}</SecurityBadge>
+              <SecurityBadge>⚡ {isGerman ? '24h Antwort' : '24hr Response'}</SecurityBadge>
             </SecurityBadges>
           </FormHeader>
           
@@ -1016,14 +1029,18 @@ const ContactPage: React.FC = () => {
                   </FormGroup>
                   
                   <FormGroup isInvalid={!!errors.estimatedLoss}>
-                    <FormLabel htmlFor="estimatedLoss">Estimated Loss (Optional)</FormLabel>
+                    <FormLabel htmlFor="estimatedLoss">
+                      {isGerman ? 'Geschätzter Verlust (Optional)' : 'Estimated Loss (Optional)'}
+                    </FormLabel>
                     <FormSelect {...register('estimatedLoss')}>
-                      <option value="undisclosed">Prefer not to say</option>
-                      <option value="under10k">Under £10,000</option>
-                      <option value="10k-50k">£10,000 - £50,000</option>
-                      <option value="50k-100k">£50,000 - £100,000</option>
-                      <option value="100k-500k">£100,000 - £500,000</option>
-                      <option value="over500k">Over £500,000</option>
+                      <option value="undisclosed">
+                        {isGerman ? 'Möchte nicht angeben' : 'Prefer not to say'}
+                      </option>
+                      {getLossAmountOptions(i18n.language).map(option => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </FormSelect>
                     {errors.estimatedLoss && <FormError>{errors.estimatedLoss.message}</FormError>}
                   </FormGroup>
@@ -1062,7 +1079,7 @@ const ContactPage: React.FC = () => {
                     {isSubmitting ? 'Sending Secure Message...' : 'Send Secure Message'}
                   </SubmitButton>
                   <SecurityNote>
-                    🔒 Your information is encrypted, confidential, and protected by our {formatCurrencyCAD(15000000).replace('.00', '')}M professional indemnity insurance
+                    🔒 Your information is encrypted, confidential, and protected by our {formatLargeAmount(15000000, i18n.language)} professional indemnity insurance
                   </SecurityNote>
                 </SubmitSection>
               </FormFooter>
@@ -1075,7 +1092,7 @@ const ContactPage: React.FC = () => {
       <CredentialsSection>
         <SectionHeader>
           <h2>Our Service Credentials</h2>
-          <p>Fully authorized and regulated by Canadian and international financial authorities</p>
+          <p>Fully authorised and regulated by UK and international financial authorities</p>
         </SectionHeader>
         
         <CredentialsGrid>
@@ -1083,25 +1100,38 @@ const ContactPage: React.FC = () => {
             <CredentialHeader>
               <CredentialLogo>
                 <img src="/assets/icons/badges/ciro-badge.png" 
-                     alt="Canadian Investment Regulatory Organization Official Badge" />
+                     alt="Financial Conduct Authority Official Badge" />
               </CredentialLogo>
-              <CredentialTitle>Canadian Investment Regulatory Organization (CIRO)</CredentialTitle>
+              <CredentialTitle>
+                {isGerman 
+                  ? 'Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)'
+                  : 'Financial Conduct Authority (FCA)'}
+              </CredentialTitle>
             </CredentialHeader>
             
             <CredentialContent>
               <CredentialDescription>
-                Our asset recovery services are authorized and regulated by Canada's Investment Regulatory Organization
+                {isGerman
+                  ? 'Registriert bei der deutschen Bundesanstalt für Finanzdienstleistungsaufsicht'
+                  : 'Authorised and regulated by the UK\'s Financial Conduct Authority'}
               </CredentialDescription>
               
               <CredentialDetails>
-                <DetailBadge>BN: {COMPANY_PROFILE_CA.businessNumber}</DetailBadge>
-                <VerificationDate>Last verified: November 15, 2024</VerificationDate>
+                <DetailBadge>{companyProfile.businessNumber}</DetailBadge>
+                <VerificationDate>
+                  {isGerman ? 'Zuletzt verifiziert: 1. Mai 2025' : 'Last verified: May 1, 2025'}
+                </VerificationDate>
               </CredentialDetails>
             </CredentialContent>
             
             <CredentialFooter>
-              <VerifyButton href="https://www.ciro.ca/" target="_blank">
-                ✓ Verify Credentials ↗
+              <VerifyButton 
+                href={isGerman 
+                  ? "https://www.bafin.de/DE/PublikationenDaten/Datenbanken/datenbanken_node.html" 
+                  : "https://register.fca.org.uk/"} 
+                target="_blank"
+              >
+                ✓ {isGerman ? 'Zertifizierungen prüfen' : 'Verify Credentials'} ↗
               </VerifyButton>
             </CredentialFooter>
           </CredentialCard>

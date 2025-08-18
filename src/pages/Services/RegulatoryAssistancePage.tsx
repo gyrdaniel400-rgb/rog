@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
-import { formatCurrencyCAD } from '../../utils/formatters';
+import { formatCurrencyGBP } from '../../utils/formatters';
 import { Helmet } from 'react-helmet-async';
 
 export const RegulatoryAssistancePage: React.FC = () => {
@@ -45,7 +45,7 @@ export const RegulatoryAssistancePage: React.FC = () => {
                 <StatLabel>Success Rate</StatLabel>
               </StatItem>
               <StatItem>
-                <StatNumber>{formatCurrencyCAD(4200000).replace('.00', '')}+</StatNumber>
+                <StatNumber>{formatCurrencyGBP(4200000).replace('.00', '')}+</StatNumber>
                 <StatLabel>Compensations Secured</StatLabel>
               </StatItem>
               <StatItem>
@@ -96,7 +96,7 @@ export const RegulatoryAssistancePage: React.FC = () => {
                   Professional representation for FCA complaints against banks, investment firms, and financial advisors. We handle complex cases involving mis-selling, poor advice, and regulatory breaches.
                 </CardDescription>
                 <ServiceStats>
-                  <StatLine>Average Compensation: {formatCurrencyCAD(67500)}</StatLine>
+                  <StatLine>Average Compensation: {formatCurrencyGBP(67500)}</StatLine>
                   <StatLine>Success Rate: 96%</StatLine>
                   <StatLine>Cases Handled: 320+</StatLine>
                 </ServiceStats>
@@ -109,7 +109,7 @@ export const RegulatoryAssistancePage: React.FC = () => {
                   Expert representation before the Financial Ombudsman Service (FOS) for banking disputes, insurance claims, and investment complaints with professional case preparation and advocacy.
                 </CardDescription>
                 <ServiceStats>
-                  <StatLine>Average Compensation: {formatCurrencyCAD(57000)}</StatLine>
+                  <StatLine>Average Compensation: {formatCurrencyGBP(57000)}</StatLine>
                   <StatLine>Success Rate: 92%</StatLine>
                   <StatLine>Cases Handled: 280+</StatLine>
                 </ServiceStats>
@@ -122,7 +122,7 @@ export const RegulatoryAssistancePage: React.FC = () => {
                   Comprehensive compliance advice for financial services firms, including FCA authorization, regulatory reporting, and compliance framework implementation for growing businesses.
                 </CardDescription>
                 <ServiceStats>
-                  <StatLine>Average Saving: {formatCurrencyCAD(127500)}</StatLine>
+                  <StatLine>Average Saving: {formatCurrencyGBP(127500)}</StatLine>
                   <StatLine>Success Rate: 98%</StatLine>
                   <StatLine>Firms Assisted: 150+</StatLine>
                 </ServiceStats>
@@ -212,14 +212,14 @@ export const RegulatoryAssistancePage: React.FC = () => {
             <TestimonialsGrid>
               <TestimonialCard>
                 <TestimonialText>
-                  "Recovery Office successfully challenged my bank's refusal to compensate for investment mis-selling. The CIRO complaint resulted in {formatCurrencyCAD(187500)} compensation plus costs. Their regulatory expertise was exceptional."
+                  "Recovery Office successfully challenged my bank's refusal to compensate for investment mis-selling. The FCA complaint resulted in {formatCurrencyGBP(187500)} compensation plus costs. Their regulatory expertise was exceptional."
                 </TestimonialText>
                 <TestimonialAuthor>
                   <AuthorInfo>
                     <AuthorName>Robert Harrison</AuthorName>
-                    <AuthorLocation>Toronto, ON</AuthorLocation>
+                    <AuthorLocation>London, UK</AuthorLocation>
                   </AuthorInfo>
-                  <CompensationAmount>Compensation: {formatCurrencyCAD(187500)}</CompensationAmount>
+                  <CompensationAmount>Compensation: {formatCurrencyGBP(187500)}</CompensationAmount>
                 </TestimonialAuthor>
               </TestimonialCard>
 
@@ -230,9 +230,9 @@ export const RegulatoryAssistancePage: React.FC = () => {
                 <TestimonialAuthor>
                   <AuthorInfo>
                     <AuthorName>Jennifer Walsh</AuthorName>
-                    <AuthorLocation>Vancouver, BC</AuthorLocation>
+                    <AuthorLocation>Manchester, UK</AuthorLocation>
                   </AuthorInfo>
-                  <CompensationAmount>Settlement: {formatCurrencyCAD(133500)}</CompensationAmount>
+                  <CompensationAmount>Settlement: {formatCurrencyGBP(133500)}</CompensationAmount>
                 </TestimonialAuthor>
               </TestimonialCard>
 
@@ -243,9 +243,9 @@ export const RegulatoryAssistancePage: React.FC = () => {
                 <TestimonialAuthor>
                   <AuthorInfo>
                     <AuthorName>Michael Chen</AuthorName>
-                    <AuthorLocation>Calgary, AB</AuthorLocation>
+                    <AuthorLocation>Leeds, UK</AuthorLocation>
                   </AuthorInfo>
-                  <CompensationAmount>Savings: {formatCurrencyCAD(225000)}</CompensationAmount>
+                  <CompensationAmount>Savings: {formatCurrencyGBP(225000)}</CompensationAmount>
                 </TestimonialAuthor>
               </TestimonialCard>
             </TestimonialsGrid>
@@ -331,7 +331,7 @@ export const RegulatoryAssistancePage: React.FC = () => {
             <PricingGrid>
               <PricingCard>
                 <PricingTitle>Free Consultation</PricingTitle>
-                <PricingPrice>{formatCurrencyCAD(0)}</PricingPrice>
+                <PricingPrice>{formatCurrencyGBP(0)}</PricingPrice>
                 <PricingDescription>Initial regulatory case assessment</PricingDescription>
                 <PricingFeatures>
                   <Feature>✓ 48-hour case review</Feature>
@@ -364,7 +364,7 @@ export const RegulatoryAssistancePage: React.FC = () => {
 
               <PricingCard>
                 <PricingTitle>Compliance Advisory</PricingTitle>
-                <PricingPrice>{formatCurrencyCAD(525)}/hr</PricingPrice>
+                <PricingPrice>{formatCurrencyGBP(525)}/hr</PricingPrice>
                 <PricingDescription>Ongoing regulatory compliance support</PricingDescription>
                 <PricingFeatures>
                   <Feature>✓ FCA authorization assistance</Feature>

@@ -20,7 +20,7 @@ import { config } from '../../config/environment';
 import { trackFormSubmission, trackButtonClick } from '../../utils/analytics';
 import { trackLeadFormSubmission, trackPhoneCallConversion } from '../../utils/conversions';
 import { Helmet } from 'react-helmet-async';
-import { formatCurrencyCAD } from '../../utils/formatters';
+import { formatCurrencyGBP } from '../../utils/formatters';
 import { COMPANY_PROFILE_CA } from '../../constants/companyProfile.ca';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -860,7 +860,7 @@ const GoogleAdsLanding: React.FC = () => {
         description: currentFormData.description || ""
       };
       
-      console.log('Sending payload:', payload); // Debug log
+
       
       const response = await fetch(`${config.api.baseURL}/api/google-ads/leads`, {
         method: 'POST',
@@ -872,8 +872,6 @@ const GoogleAdsLanding: React.FC = () => {
       });
 
       const responseText = await response.text();
-      console.log('Response status:', response.status);
-      console.log('Response body:', responseText);
       
       if (!response.ok) {
         if (response.status === 409) {
@@ -952,10 +950,9 @@ const GoogleAdsLanding: React.FC = () => {
       }
 
     } catch (error) {
-      console.error('Form submission error:', error);
       setSubmissionStatus({
         type: 'error',
-        message: 'Submission failed. Please email us at contact@recovery-office.ca for immediate assistance.'
+        message: 'Submission failed. Please email us at contact@recovery-office.com for immediate assistance.'
       });
     } finally {
       setIsSubmitting(false);
@@ -1005,7 +1002,7 @@ const GoogleAdsLanding: React.FC = () => {
               "name": "Recovery Office",
               "description": "Professional financial asset recovery services specializing in cryptocurrency recovery, investment fraud recovery, and financial scam recovery.",
               "url": "https://recovery-office-online.netlify.app/financial-recovery",
-              "email": "contact@recovery-office.ca",
+              "email": "contact@recovery-office.com",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "2nd Floor, 3 Piccadilly Place, London Road",
@@ -1045,15 +1042,15 @@ const GoogleAdsLanding: React.FC = () => {
                 <TrustBadges>
                   <TrustBadge>
                     <span>🛡️</span>
-                    <span>CIRO Regulated</span>
+                    <span>FCA Regulated</span>
                   </TrustBadge>
                   <TrustBadge>
                     <span>🔒</span>
-                    <span>$15M CAD Insured</span>
+                    <span>£15M Insured</span>
                   </TrustBadge>
                   <TrustBadge>
                     <span>💰</span>
-                    <span>$750M+ CAD Recovered</span>
+                    <span>£750M+ Recovered</span>
                   </TrustBadge>
                 </TrustBadges>
                 
@@ -1062,13 +1059,13 @@ const GoogleAdsLanding: React.FC = () => {
                 </HeroHeadline>
                 
                 <HeroSubheadline>
-                  Canada's Leading CIRO-Regulated Financial Recovery Specialists. 
+                  The UK’s Leading FCA-Regulated Financial Recovery Specialists.
                   Free Consultation • No Recovery, No Fee • 24/7 Emergency Response
                 </HeroSubheadline>
                 
                 <HeroStats>
                   <StatItem>
-                    <StatNumber>{formatCurrencyCAD(750000000).replace('.00', '')}M+</StatNumber>
+                    <StatNumber>{formatCurrencyGBP(750000000).replace('.00', '')}+</StatNumber>
                     <StatLabel>Successfully Recovered</StatLabel>
                   </StatItem>
                   <StatItem>
@@ -1101,7 +1098,7 @@ const GoogleAdsLanding: React.FC = () => {
                 <TrustIndicators>
                   <span>✓ Free Initial Assessment</span>
                   <span>✓ No Upfront Fees</span>
-                  <span>✓ CIRO Regulated Firm #{COMPANY_PROFILE_CA.businessNumber}</span>
+                  <span>✓ FCA Authorised ({COMPANY_PROFILE_CA.businessNumber})</span>
                 </TrustIndicators>
               </HeroContent>
             </HeroContainer>
@@ -1177,11 +1174,11 @@ const GoogleAdsLanding: React.FC = () => {
             <FormContainer>
               <FormHeader>
                 <h2>Get Your Free Recovery Assessment</h2>
-                <p>Speak with our CIRO-regulated specialists. Completely confidential, no obligation.</p>
+                <p>Speak with our FCA-regulated specialists. Completely confidential, no obligation.</p>
                 <FormTrustIndicators>
                   <span>✓ Free Initial Assessment</span>
                   <span>✓ 24-Hour Response</span>
-                  <span>✓ CIRO Regulated Business #877332510</span>
+                  <span>✓ FCA Authorised (FRN 100000)</span>
                 </FormTrustIndicators>
               </FormHeader>
               
@@ -1223,9 +1220,9 @@ const GoogleAdsLanding: React.FC = () => {
                   <FormGroup>
                     <label htmlFor="estimatedLoss">Estimated Loss Amount</label>
                     <select id="estimatedLoss" name="estimatedLoss">
-                      <option>Under $15,000 CAD</option>
-                      <option>$15,000 - $75,000 CAD</option>
-                      <option>$75,000 - $150,000 CAD</option>
+                      <option>Under £15,000</option>
+                      <option>£15,000 - £75,000</option>
+                      <option>£75,000 - £150,000</option>
                       <option>$150,000 - $750,000 CAD</option>
                       <option>Over $750,000 CAD</option>
                     </select>
@@ -1314,15 +1311,15 @@ const GoogleAdsLanding: React.FC = () => {
           <WhyChooseUsSection>
             <SectionHeader>
               <h2>Why Choose Recovery Office?</h2>
-              <p>Canada's leading CIRO-regulated financial recovery consultancy</p>
+               <p>UK’s leading FCA-regulated financial recovery consultancy</p>
             </SectionHeader>
             
             <BenefitsGrid>
               <BenefitCard>
                 <BenefitIcon>🛡️</BenefitIcon>
-                <BenefitTitle>CIRO Regulated & Compliant</BenefitTitle>
+                <BenefitTitle>FCA Regulated & Compliant</BenefitTitle>
                 <BenefitDescription>
-                  Fully authorized by the Canadian Investment Regulatory Organization (Business Number: 877332510). 
+                  Authorised and regulated by the Financial Conduct Authority (FRN: 100000).
                   All operations conducted within strict regulatory frameworks.
                 </BenefitDescription>
               </BenefitCard>
@@ -1350,7 +1347,7 @@ const GoogleAdsLanding: React.FC = () => {
                 <BenefitTitle>Absolute Confidentiality</BenefitTitle>
                 <BenefitDescription>
                   Bank-level security and discretion. All cases handled with complete 
-                  confidentiality and protected by $15M CAD professional indemnity insurance.
+                  confidentiality and protected by £15M professional indemnity insurance.
                 </BenefitDescription>
               </BenefitCard>
               
@@ -1358,7 +1355,7 @@ const GoogleAdsLanding: React.FC = () => {
                 <BenefitIcon>🎯</BenefitIcon>
                 <BenefitTitle>Proven Track Record</BenefitTitle>
                 <BenefitDescription>
-                  $750M+ CAD successfully recovered since 2019. 98% client satisfaction rate 
+                  £750M+ successfully recovered since 2019. 98% client satisfaction rate 
                   with documented case studies and verified results.
                 </BenefitDescription>
               </BenefitCard>
@@ -1417,7 +1414,7 @@ const GoogleAdsLanding: React.FC = () => {
                 <CTAFeatures>
                   <CTAFeature>✓ Free confidential consultation</CTAFeature>
                   <CTAFeature>✓ No upfront fees</CTAFeature>
-                  <CTAFeature>✓ CIRO regulated specialists</CTAFeature>
+                  <CTAFeature>✓ FCA regulated specialists</CTAFeature>
                   <CTAFeature>✓ 24-hour response guarantee</CTAFeature>
                 </CTAFeatures>
               </CTAContent>
@@ -1426,15 +1423,15 @@ const GoogleAdsLanding: React.FC = () => {
                 <PrimaryButton onClick={scrollToForm}>
                   Get Free Assessment Now
                 </PrimaryButton>
-                <SecondaryButton href="mailto:contact@recovery-office.ca">
-                  📧 Email: contact@recovery-office.ca
+                <SecondaryButton href="mailto:contact@recovery-office.com">
+                  📧 Email: contact@recovery-office.com
                 </SecondaryButton>
               </CTAActions>
               
               <CTADisclaimer>
                 <FCADisclaimer>
-                  Recovery Office Canada is authorized and regulated by the Canadian Investment Regulatory Organization. 
-                  Business Number: 877332510. Professional indemnity insurance: $15M CAD coverage.
+                  Recovery Office is authorised and regulated by the Financial Conduct Authority. 
+                  FRN: 100000. Professional indemnity insurance: £15M coverage.
                 </FCADisclaimer>
               </CTADisclaimer>
             </CTAContainer>

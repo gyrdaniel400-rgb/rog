@@ -8,8 +8,8 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    fallbackLng: ['en-CA', 'en'],
-    supportedLngs: ['en-CA', 'fr-CA', 'en', 'de'],
+    fallbackLng: ['en'],
+    supportedLngs: ['en', 'de', 'en-CA', 'fr-CA'],
     debug: process.env.NODE_ENV === 'development',
     
     interpolation: {

@@ -292,11 +292,42 @@ export const lightTheme: RecoveryOfficeTheme = {
 
 /**
  * The dark theme configuration
- * Note: This is a placeholder for future dark mode implementation
  */
 export const darkTheme: RecoveryOfficeTheme = {
   ...lightTheme,
-  // Dark theme color overrides would go here
+  colors: {
+    ...lightTheme.colors,
+    background: {
+      50: '#0F160F',
+      100: '#18231A',
+      200: '#1F2A21',
+      300: '#263028',
+      400: '#2D372F',
+      500: '#343D36',
+      600: '#3B443D',
+      700: '#424A44',
+      800: '#49514B',
+      900: '#505752',
+      950: '#575E59',
+      paper: '#1A2B1C',
+    },
+    white: '#E8F4EA',
+    text: {
+      primary: '#E8F4EA',
+      secondary: '#B8D4BC',
+      tertiary: '#8BB490',
+      light: '#E8F4EA',
+      dark: '#0F160F',
+      disabled: '#6B7A6D'
+    },
+    divider: '#3B443D',
+    gradients: {
+      primary: 'linear-gradient(45deg, #0A4021 0%, #4A8D6A 100%)',
+      secondary: 'linear-gradient(45deg, #1A2B1C 0%, #2D372F 100%)',
+      light: 'linear-gradient(45deg, #18231A 0%, #263028 100%)',
+      gold: 'linear-gradient(45deg, #D4AF37 0%, #BF9A22 100%)'
+    }
+  },
   mode: 'dark' as const
 };
 

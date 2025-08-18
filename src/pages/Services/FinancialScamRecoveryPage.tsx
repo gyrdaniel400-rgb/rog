@@ -1,6 +1,6 @@
 import React from 'react';
 import { ServiceDetailTemplate } from './ServiceDetailTemplate';
-import { formatCurrencyCAD } from '../../utils/formatters';
+import { formatCurrencyGBP } from '../../utils/formatters';
 
 export const FinancialScamRecoveryPage: React.FC = () => {
   const serviceData = {
@@ -44,11 +44,11 @@ export const FinancialScamRecoveryPage: React.FC = () => {
       recovery: "Success Fee Only"
     },
     successRate: "71%",
-    averageRecovery: formatCurrencyCAD(187500).replace('.00', '') + "+",
+    averageRecovery: formatCurrencyGBP(187500).replace('.00', '') + "+",
     testimonial: {
-      text: `I lost ${formatCurrencyCAD(127500)} to a romance scammer who convinced me to invest in a fake trading platform. Recovery Office traced the money and recovered ${formatCurrencyCAD(100500)}. They gave me hope when I had none.`,
-      author: "Michael T., Calgary",
-      amount: formatCurrencyCAD(100500)
+      text: `I lost ${formatCurrencyGBP(127500)} to a romance scammer who convinced me to invest in a fake trading platform. Recovery Office traced the money and recovered ${formatCurrencyGBP(100500)}. They gave me hope when I had none.`,
+      author: "Michael T., London",
+      amount: formatCurrencyGBP(100500)
     },
     seoTitle: "Financial Scam Recovery Services | Romance Scam Recovery | Recovery Office UK",
     seoDescription: "Expert financial scam recovery services. Recover funds from romance scams, advance fee fraud, wire transfer scams. Contact us for consultation.",

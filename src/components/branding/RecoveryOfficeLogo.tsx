@@ -80,7 +80,7 @@ const RecoveryOfficeLogo: React.FC<LogoProps> = ({
           <CompanyName isWhite={isWhiteVariant}>Recovery Office</CompanyName>
           <Tagline>Financial Recovery Specialists</Tagline>
           {showCredentials && (
-            <Credentials>CIRO Regulated • Toronto, Canada</Credentials>
+            <Credentials>FCA Regulated • London, United Kingdom</Credentials>
           )}
         </LogoText>
       )}

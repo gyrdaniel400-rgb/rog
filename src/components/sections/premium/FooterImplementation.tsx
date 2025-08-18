@@ -73,10 +73,10 @@ const FooterImplementation: React.FC = () => {
   
   // Real regulatory information
   const regulatoryInfo = {
-    registrationInfo: `Business Number: ${COMPANY_PROFILE_CA.businessNumber}`,
-    regulatoryBody: COMPANY_PROFILE_CA.regulatorPrimary,
-    regulatoryBodyUrl: 'https://www.ciro.ca',
-    additionalInfo: t('footer.regulatoryDisclaimer', 'Recovery Office provides professional financial asset recovery services across Canada. All operations are conducted within Canadian federal and provincial regulatory frameworks.')
+    registrationInfo: `FCA Authorisation: ${COMPANY_PROFILE_CA.businessNumber}`,
+    regulatoryBody: 'Financial Conduct Authority',
+    regulatoryBodyUrl: 'https://www.fca.org.uk',
+    additionalInfo: t('footer.regulatoryDisclaimer', 'Recovery Office provides professional financial asset recovery services across the United Kingdom. All operations are conducted within UK regulatory frameworks, including FCA and UK GDPR compliance.')
   };
 
   // Company disclaimer for financial services
@@ -85,13 +85,13 @@ const FooterImplementation: React.FC = () => {
   return (
     <PremiumFooter
       logo={<LogoComponent />}
-      companyName="Recovery Office Canada"
+      companyName="Recovery Office"
       columns={primaryColumns}
       legalLinks={legalLinks}
       socialLinks={socialLinks}
       regulatoryInfo={regulatoryInfo}
       disclaimerText={disclaimerText}
-      copyrightText={t('footer.copyright', `© ${currentYear} Recovery Office. All rights reserved. Incorporated in Ontario, Canada.`)}
+      copyrightText={t('footer.copyright', `© ${currentYear} Recovery Office. All rights reserved. Registered in England and Wales.`)}
       botanical={{ enabled: true, position: 'bottom-right', variant: 'smallFlourish' }}
     />
   );

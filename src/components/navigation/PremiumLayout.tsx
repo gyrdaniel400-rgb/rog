@@ -51,7 +51,7 @@ export const PremiumLayout: React.FC<PremiumLayoutProps> = ({ children }) => {
     companyName: 'Recovery Office',
     companyInfo: {
       name: 'Recovery Office',
-      description: 'Canada\'s premier financial asset recovery specialists',
+      description: 'The UK’s premier financial asset recovery specialists',
       address: COMPANY_PROFILE_CA.address,
       email: COMPANY_PROFILE_CA.email,
       registrationNumber: COMPANY_PROFILE_CA.businessNumber,

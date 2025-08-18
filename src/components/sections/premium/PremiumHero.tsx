@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { PREMIUM_SPACING } from '../../../design-system/tokens';
+
 import { Button } from '../../../design-system/components/button/Button';
 import { Box } from '../../../design-system/components/layout/Box';
 import { Container } from '../../../design-system/components/layout/Container';
@@ -17,27 +18,17 @@ const BackgroundPattern = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg,
-    #1a365d 0%,    /* Primary Navy */
-    #2c5282 50%,   /* Lighter Navy */
-    #1a365d 100%   /* Back to Primary Navy */
-  );
+  background: ${props => props.theme.gradients?.hero || 'linear-gradient(135deg, #0A4021 0%, #2c5282 40%, #081A3D 100%)'};
   opacity: 1;
   z-index: 1;
 
-  /* Add subtle financial pattern overlay */
+  /* subtle premium pattern overlay for depth without hurting contrast */
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background:
-      radial-gradient(circle at 25% 25%, rgba(214, 158, 46, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, rgba(214, 158, 46, 0.05) 0%, transparent 50%),
-      linear-gradient(90deg, transparent 24%, rgba(214, 158, 46, 0.03) 25%, rgba(214, 158, 46, 0.03) 26%, transparent 27%, transparent 74%, rgba(214, 158, 46, 0.03) 75%, rgba(214, 158, 46, 0.03) 76%, transparent 77%, transparent);
-    background-size: 60px 60px, 80px 80px, 40px 40px;
+    inset: 0;
+    background: ${props => props.theme.patterns?.subtle || 'radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.06) 0%, transparent 45%), radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.04) 0%, transparent 50%), linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03))'};
+    pointer-events: none;
     z-index: 1;
   }
 
@@ -50,8 +41,8 @@ const BackgroundPattern = styled.div`
     right: 0;
     bottom: 0;
     background-image:
-      linear-gradient(30deg, rgba(214, 158, 46, 0.1) 12%, transparent 12.5%, transparent 87%, rgba(214, 158, 46, 0.1) 87.5%),
-      linear-gradient(150deg, rgba(214, 158, 46, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(214, 158, 46, 0.05) 87.5%);
+      linear-gradient(30deg, rgba(212, 175, 55, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.08) 87.5%),
+      linear-gradient(150deg, rgba(212, 175, 55, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.04) 87.5%);
     background-size: 60px 104px, 120px 208px;
     pointer-events: none;
     z-index: 2;
@@ -376,7 +367,7 @@ const PremiumHero: React.FC<PremiumHeroProps> = ({
               <TrustBadges variants={itemVariants}>
                 <TrustBadge>
                   <span className="icon">🛡️</span>
-                  CIRO Regulated
+                  FCA Regulated
                 </TrustBadge>
                 <TrustBadge>
                   <span className="icon">⚖️</span>
@@ -384,7 +375,7 @@ const PremiumHero: React.FC<PremiumHeroProps> = ({
                 </TrustBadge>
                 <TrustBadge>
                   <span className="icon">🏢</span>
-                  Toronto Based
+                  London Based
                 </TrustBadge>
                 <TrustBadge>
                   <span className="icon">💰</span>

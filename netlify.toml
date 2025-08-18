@@ -1,135 +1,132 @@
+# Netlify Configuration for Recovery Office Deutschland
+# Optimized for German financial services website
+
 [build]
-  base = "."
-  publish = "build"
+  # Build command and directory
   command = "npm run build"
-  functions = "netlify/functions"
+  publish = "build"
+  
+  # Node.js version
+  environment = { NODE_VERSION = "18.17.0" }
 
 [build.environment]
-  NODE_VERSION = "18"
-  NPM_VERSION = "8"
-  SKIP_TYPESCRIPT_CHECK = "true"
-  TSC_COMPILE_ON_ERROR = "true"
+  # React build environment
+  GENERATE_SOURCEMAP = "false"
   CI = "false"
   DISABLE_ESLINT_PLUGIN = "true"
-  PUBLIC_URL = "/"
+  
+  # German market environment variables
+  REACT_APP_COUNTRY = "DE"
+  REACT_APP_LANGUAGE = "de"
+  REACT_APP_CURRENCY = "EUR"
+  REACT_APP_DOMAIN = "recovery-office.de"
 
-# Disable build processing to avoid double compression
-[build.processing]
-  skip_processing = true
-
-# API proxy to Netlify Functions
+# Redirects and rewrites for SPA routing
 [[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
+  from = "/de/*"
+  to = "/index.html"
   status = 200
+  force = false
 
-# Specific API routes
-[[redirects]]
-  from = "/api/services"
-  to = "/.netlify/functions/services"
-  status = 200
-
-[[redirects]]
-  from = "/api/clients"
-  to = "/.netlify/functions/clients"
-  status = 200
-
-[[redirects]]
-  from = "/api/bookings"
-  to = "/.netlify/functions/bookings"
-  status = 200
-
-[[redirects]]
-  from = "/api/dashboard/*"
-  to = "/.netlify/functions/dashboard"
-  status = 200
-
-[[redirects]]
-  from = "/api/health"
-  to = "/.netlify/functions/health"
-  status = 200
-
-# Redirect all other routes to index.html for React Router
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+  force = false
 
-# Security headers for financial services
+# German legal pages - ensure proper routing
+[[redirects]]
+  from = "/impressum"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/agb"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/datenschutz"
+  to = "/index.html"
+  status = 200
+
+# Security headers for German compliance
 [[headers]]
   for = "/*"
   [headers.values]
+    # GDPR and German privacy compliance
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.recovery-office.de"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
-    X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://www.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com https://ssl.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tagmanager.google.com; img-src 'self' data: https: https://www.googletagmanager.com https://ssl.gstatic.com https://www.googleadservices.com https://*.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://recovery-office-backend-production.up.railway.app; font-src 'self' https://fonts.gstatic.com"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=()"
+    
+    # German market cache optimization
+    Cache-Control = "public, max-age=31536000, immutable"
 
-# Cache static assets - Critical for PageSpeed
+# Optimize static assets
 [[headers]]
   for = "/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-    Access-Control-Allow-Origin = "*"
 
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Access-Control-Allow-Origin = "*"
-
-# JavaScript files - Aggressive caching
 [[headers]]
   for = "*.js"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "text/javascript; charset=utf-8"
 
-# CSS files - Aggressive caching
 [[headers]]
   for = "*.css"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "text/css; charset=utf-8"
 
-# Images - Optimized caching
+# German legal pages headers
 [[headers]]
-  for = "*.jpg"
+  for = "/impressum"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "image/jpeg"
-
-[[headers]]
-  for = "*.png"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "image/png"
+    X-Robots-Tag = "index, follow"
+    Content-Language = "de-DE"
 
 [[headers]]
-  for = "*.svg"
+  for = "/agb"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "image/svg+xml"
+    X-Robots-Tag = "index, follow"
+    Content-Language = "de-DE"
 
 [[headers]]
-  for = "*.webp"
+  for = "/datenschutz"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Content-Type = "image/webp"
+    X-Robots-Tag = "index, follow"
+    Content-Language = "de-DE"
 
-# Fonts - Critical for performance
-[[headers]]
-  for = "*.woff2"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-    Access-Control-Allow-Origin = "*"
-    Content-Type = "font/woff2"
+# Plugin configuration for German market optimization
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+  
+  [plugins.inputs.settings]
+    preset = "desktop"
+    locale = "de-DE"
 
-# Service Worker disabled - headers removed
+# Edge functions for German localization
+[[edge_functions]]
+  function = "geo-location"
+  path = "/*"
 
-# Translation files - Medium caching
-[[headers]]
-  for = "/locales/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-    Content-Type = "application/json; charset=utf-8" 
+# Form handling for German contact forms
+[build.processing]
+  skip_processing = false
+
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = true
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+[build.processing.images]
+  compress = true

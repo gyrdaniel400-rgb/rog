@@ -282,8 +282,18 @@ const PremiumFooter: React.FC<PremiumFooterProps> = ({
 const FooterContainer = styled.footer`
   position: relative;
   width: 100%;
-  background-color: ${props => props.theme.colors.primary[900]};
+  background: ${props => props.theme.gradients?.footer || 'linear-gradient(135deg, #031F10 0%, #052815 40%, #05122A 100%)'};
   color: ${props => props.theme.colors.white};
+  
+  /* subtle premium pattern overlay for depth without hurting contrast */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: ${props => props.theme.patterns?.subtle || 'radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.04) 0%, transparent 40%), radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.03) 0%, transparent 45%), linear-gradient(0deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02))'};
+    pointer-events: none;
+    z-index: 1;
+  }
   padding: ${getFibonacciByIndex(9)}px 0 ${getFibonacciByIndex(7)}px;
   overflow: hidden;
 `;
@@ -335,7 +345,7 @@ const UpperSection = styled.div`
   gap: ${getFibonacciByIndex(8)}px;
   margin-bottom: ${getFibonacciByIndex(8)}px;
   
-  @media (min-width: ${props => props.theme.breakpoints.values.md}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.md || 768}px) {
     grid-template-columns: ${PHI_INVERSE * 100}% ${(1 - PHI_INVERSE) * 100}%;
   }
 `;
@@ -356,14 +366,14 @@ const CompanyInfo = styled.div`
 `;
 
 const CompanyName = styled.div`
-  font-family: ${props => props.theme.typography.fontFamily.heading};
-  font-size: ${props => props.theme.typography.fontSize.md}px;
-  font-weight: ${props => props.theme.typography.fontWeight.semiBold};
+  font-family: ${props => props.theme.typography?.fontFamily?.heading || "'Inter', sans-serif"};
+  font-size: ${props => props.theme.typography?.fontSize?.md || '16'}px;
+  font-weight: ${props => props.theme.typography?.fontWeight?.semiBold || 600};
   margin-bottom: ${getFibonacciByIndex(4)}px;
 `;
 
 const RegistrationInfo = styled.div`
-  font-size: ${props => props.theme.typography.fontSize.xs}px;
+  font-size: ${props => props.theme.typography?.fontSize?.xs || '12'}px;
   opacity: ${PHI_INVERSE};
 `;
 
@@ -445,9 +455,9 @@ const FooterColumns = styled.div`
 const FooterColumn = styled.div``;
 
 const ColumnTitle = styled.h3`
-  font-family: ${props => props.theme.typography.fontFamily.heading};
-  font-size: ${props => props.theme.typography.fontSize.sm}px;
-  font-weight: ${props => props.theme.typography.fontWeight.semiBold};
+  font-family: ${props => props.theme.typography?.fontFamily?.heading || "'Inter', sans-serif"};
+  font-size: ${props => props.theme.typography?.fontSize?.sm || '14'}px;
+  font-weight: ${props => props.theme.typography?.fontWeight?.semiBold || 600};
   letter-spacing: 0.5px;
   margin-bottom: ${getFibonacciByIndex(6)}px;
   color: ${props => props.theme.colors.white};
@@ -465,16 +475,16 @@ interface ColumnLinkProps {
 
 const ColumnLink = styled.a<ColumnLinkProps>`
   color: ${props => props.$isHighlighted 
-    ? props.theme.colors.accent.gold
+    ? props.theme.colors.accent?.gold || '#D4AF37'
     : 'rgba(255, 255, 255, 0.8)'
   };
   text-decoration: none;
-  font-size: ${props => props.theme.typography.fontSize.sm}px;
+  font-size: ${props => props.theme.typography?.fontSize?.sm || '14'}px;
   transition: all 0.2s;
   
   &:hover {
     color: ${props => props.$isHighlighted 
-      ? props.theme.colors.accent.gold
+      ? props.theme.colors.accent?.gold || '#D4AF37'
       : props.theme.colors.white
     };
     text-decoration: ${props => props.$isHighlighted ? 'none' : 'underline'};
@@ -487,7 +497,7 @@ const NewsletterColumn = styled.div`
 `;
 
 const NewsletterDescription = styled.p`
-  font-size: ${props => props.theme.typography.fontSize.sm}px;
+  font-size: ${props => props.theme.typography?.fontSize?.sm || '14'}px;
   line-height: 1.5;
   margin-bottom: ${getFibonacciByIndex(6)}px;
   color: rgba(255, 255, 255, 0.8);
@@ -497,7 +507,7 @@ const NewsletterForm = styled.form`
   display: flex;
   flex-direction: column;
   
-  @media (min-width: ${props => props.theme.breakpoints.values.sm}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.sm || 576}px) {
     flex-direction: row;
   }
 `;
@@ -505,10 +515,10 @@ const NewsletterForm = styled.form`
 const NewsletterInput = styled.input`
   background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: ${props => props.theme.radius.input}px;
+  border-radius: ${props => props.theme.radius?.input || 6}px;
   color: ${props => props.theme.colors.white};
   padding: ${getFibonacciByIndex(5)}px ${getFibonacciByIndex(6)}px;
-  font-size: ${props => props.theme.typography.fontSize.sm}px;
+  font-size: ${props => props.theme.typography?.fontSize?.sm || '14'}px;
   width: 100%;
   margin-bottom: ${getFibonacciByIndex(5)}px;
   
@@ -521,25 +531,25 @@ const NewsletterInput = styled.input`
     border-color: rgba(255, 255, 255, 0.3);
   }
   
-  @media (min-width: ${props => props.theme.breakpoints.values.sm}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.sm || 576}px) {
     margin-bottom: 0;
     margin-right: ${getFibonacciByIndex(5)}px;
   }
 `;
 
 const NewsletterButton = styled.button`
-  background-color: ${props => props.theme.colors.accent.gold};
-  color: ${props => props.theme.colors.primary[900]};
+  background-color: ${props => props.theme.colors.accent?.gold || '#D4AF37'};
+  color: ${props => props.theme.colors.primary?.[900] || '#031F10'};
   border: none;
-  border-radius: ${props => props.theme.radius.button}px;
+  border-radius: ${props => props.theme.radius?.button || 8}px;
   padding: ${getFibonacciByIndex(5)}px ${getFibonacciByIndex(7)}px;
-  font-size: ${props => props.theme.typography.fontSize.sm}px;
-  font-weight: ${props => props.theme.typography.fontWeight.medium};
+  font-size: ${props => props.theme.typography?.fontSize?.sm || '14'}px;
+  font-weight: ${props => props.theme.typography?.fontWeight?.medium || 500};
   cursor: pointer;
   transition: all 0.2s;
   
   &:hover {
-    background-color: ${props => props.theme.colors.accent.copper};
+    background-color: ${props => props.theme.colors.accent?.copper || '#BF9A22'};
     transform: translateY(-1px);
   }
 `;
@@ -550,27 +560,27 @@ const RegulatorySection = styled.div`
   align-items: center;
   padding: ${getFibonacciByIndex(6)}px;
   background-color: rgba(0, 0, 0, 0.2);
-  border-radius: ${props => props.theme.radius.md}px;
+  border-radius: ${props => props.theme.radius?.md || 8}px;
   margin-bottom: ${getFibonacciByIndex(8)}px;
   
-  @media (min-width: ${props => props.theme.breakpoints.values.md}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.md || 768}px) {
     flex-direction: row;
     justify-content: space-between;
   }
 `;
 
 const RegulatoryText = styled.div`
-  font-size: ${props => props.theme.typography.fontSize.xs}px;
+  font-size: ${props => props.theme.typography?.fontSize?.xs || '12'}px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.7);
   
-  @media (min-width: ${props => props.theme.breakpoints.values.md}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.md || 768}px) {
     margin-right: ${getFibonacciByIndex(7)}px;
   }
 `;
 
 const RegulatoryLink = styled.a`
-  color: ${props => props.theme.colors.accent.gold};
+  color: ${props => props.theme.colors.accent?.gold || '#D4AF37'};
   text-decoration: none;
   
   &:hover {
@@ -584,7 +594,7 @@ const RegulatoryBadges = styled.div`
   gap: ${getFibonacciByIndex(6)}px;
   margin-top: ${getFibonacciByIndex(6)}px;
   
-  @media (min-width: ${props => props.theme.breakpoints.values.md}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.md || 768}px) {
     margin-top: 0;
   }
 `;
@@ -594,11 +604,11 @@ const DisclaimerSection = styled.div`
 `;
 
 const Disclaimer = styled.p`
-  font-size: ${props => props.theme.typography.fontSize.xs}px;
+  font-size: ${props => props.theme.typography?.fontSize?.xs || '12'}px;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.6);
   padding: ${getFibonacciByIndex(5)}px;
-  border-left: 2px solid ${props => props.theme.colors.accent.gold};
+  border-left: 2px solid ${props => props.theme.colors.accent?.gold || '#D4AF37'};
   background-color: rgba(0, 0, 0, 0.1);
 `;
 
@@ -610,7 +620,7 @@ const LowerSection = styled.div`
   padding-top: ${getFibonacciByIndex(6)}px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   
-  @media (min-width: ${props => props.theme.breakpoints.values.md}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.md || 768}px) {
     flex-direction: row;
     justify-content: space-between;
     text-align: left;
@@ -619,10 +629,10 @@ const LowerSection = styled.div`
 
 const CopyrightText = styled(Text)`
   color: rgba(255, 255, 255, 0.5);
-  font-size: ${props => props.theme.typography.fontSize.xs}px;
+  font-size: ${props => props.theme.typography?.fontSize?.xs || '12'}px;
   margin-bottom: ${getFibonacciByIndex(5)}px;
   
-  @media (min-width: ${props => props.theme.breakpoints.values.md}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.md || 768}px) {
     margin-bottom: 0;
   }
 `;
@@ -633,7 +643,7 @@ const LegalLinks = styled.div`
   justify-content: center;
   gap: ${getFibonacciByIndex(6)}px;
   
-  @media (min-width: ${props => props.theme.breakpoints.values.md}px) {
+  @media (min-width: ${props => props.theme.breakpoints?.values?.md || 768}px) {
     justify-content: flex-end;
   }
 `;
@@ -641,7 +651,7 @@ const LegalLinks = styled.div`
 const LegalLink = styled.a`
   color: rgba(255, 255, 255, 0.5);
   text-decoration: none;
-  font-size: ${props => props.theme.typography.fontSize.xs}px;
+  font-size: ${props => props.theme.typography?.fontSize?.xs || '12'}px;
   transition: color 0.2s;
   
   &:hover {

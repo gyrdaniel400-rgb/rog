@@ -1,0 +1,28 @@
+# Netlify Redirects for Recovery Office Deutschland
+# Optimized for German SEO and user experience
+
+# German legal pages (required by German law)
+/impressum /index.html 200
+/agb /index.html 200 
+/datenschutz /index.html 200
+/allgemeine-geschaeftsbedingungen /agb 301
+/privacy /datenschutz 301
+/terms /agb 301
+
+# German localization routes
+/de/* /index.html 200
+/deutsch/* /de/:splat 301
+
+# UK to German redirects (for existing traffic)
+/privacy-policy /datenschutz 301
+/terms-of-service /agb 301
+/contact-us /kontakt 301
+
+# SEO optimized German routes
+/vermogensruckgewinnung /index.html 200
+/kryptowahrung-ruckgewinnung /services 200
+/anlagebetrug-hilfe /services 200
+/bafin-reguliert /about 200
+
+# Fallback for SPA routing
+/* /index.html 200

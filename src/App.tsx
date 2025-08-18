@@ -69,7 +69,7 @@ const App: React.FC = () => {
   return (
     <EmergencyErrorBoundary>
       <HelmetProvider>
-        <ThemeProvider initialMode="premium">
+        <ThemeProvider>
           <BookingProvider>
             <ErrorBoundary>
               <PerformanceOptimizer />

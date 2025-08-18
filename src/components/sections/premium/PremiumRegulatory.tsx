@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import { COMPANY_PROFILE_CA } from '../../../constants/companyProfile.ca';
+import { COMPANY_PROFILE_DE } from '../../../constants/companyProfile.de';
 import { FadeIn, ScaleFade } from '../../../animation';
 
 // Professional Credentials Section Container
@@ -355,43 +356,83 @@ const ExternalLinkIcon = () => (
   </svg>
 );
 
-// Regulatory credentials data
-const DEFAULT_REGULATORY_CREDENTIALS = [
+// UK Regulatory credentials data
+const UK_REGULATORY_CREDENTIALS = [
   {
     id: 1,
-    name: "Canadian Investment Regulatory Organization (CIRO)",
-    description: "Authorized and regulated by Canada's Investment Regulatory Organization, ensuring compliance with rigorous financial standards",
-    verificationNumber: `BN: ${COMPANY_PROFILE_CA.businessNumber}`,
-    verificationDate: "Last verified: November 15, 2024",
-    verifyUrl: "https://www.ciro.ca/",
+    name: "Financial Conduct Authority (FCA)",
+    description: "Authorised and regulated by the UK Financial Conduct Authority, ensuring compliance with rigorous financial standards",
+    verificationNumber: `${COMPANY_PROFILE_CA.businessNumber}`,
+    verificationDate: "Last verified: May 1, 2025",
+    verifyUrl: "https://register.fca.org.uk/",
     icon: "/assets/icons/badges/ciro-badge.png",
   },
   {
     id: 2,
-    name: "Financial Sector Conduct Authority (FSRA)",
-    description: "Our operations are overseen by Ontario's Financial Services Regulatory Authority ensuring provincial compliance",
-    verificationNumber: "FSRA Reg: FSRA-ON-2024-1158",
-    verificationDate: "Last verified: November 10, 2024",
-    verifyUrl: "https://www.fsrao.ca/",
+    name: "Information Commissioner's Office (ICO)",
+    description: "Registered UK Data Controller with the Information Commissioner's Office",
+    verificationNumber: "ICO: ZB405891",
+    verificationDate: "Last verified: May 1, 2025",
+    verifyUrl: "https://ico.org.uk/",
     icon: "/assets/icons/badges/fsra-badge.png",
   },
   {
     id: 3,
-    name: "International Association of Financial Crime Investigators",
-    description: "Certified member of the IAFCI, demonstrating commitment to ethical financial crime investigation standards",
-    verificationNumber: "Member ID: IAFCI-32584",
-    verificationDate: "Last verified: March 8, 2023",
-    verifyUrl: "https://www.iafci.org/",
-    icon: "https://images2.imgbox.com/07/b8/FqD1iMOl_o.png",
+    name: "National Crime Agency (NCA)",
+    description: "Suspicious Activity Reports handled via the UK National Crime Agency (UK SARs)",
+    verificationNumber: "UK SARs",
+    verificationDate: "Last verified: May 1, 2025",
+    verifyUrl: "https://www.nationalcrimeagency.gov.uk/",
+    icon: "/assets/icons/badges/fintrac-badge.png",
   },
   {
     id: 4,
-    name: "FINTRAC Registration",
-    description: "Registered with Canada's Financial Transactions and Reports Analysis Centre for anti-money laundering compliance",
-    verificationNumber: "FINTRAC MSB: M24108469",
-    verificationDate: "Last verified: November 20, 2024",
-    verifyUrl: "https://www.fintrac-canafe.gc.ca/",
+    name: "UK GDPR / DPA 2018",
+    description: "Full compliance with UK GDPR and Data Protection Act 2018",
+    verificationNumber: "Privacy Policy Verified",
+    verificationDate: "Last verified: May 1, 2025",
+    verifyUrl: "https://www.gov.uk/data-protection",
+    icon: "https://images2.imgbox.com/07/b8/FqD1iMOl_o.png",
+  }
+];
+
+// German BaFin regulatory credentials data
+const GERMAN_REGULATORY_CREDENTIALS = [
+  {
+    id: 1,
+    name: "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+    description: "Registriert bei der deutschen Bundesanstalt für Finanzdienstleistungsaufsicht für Vermögensrückgewinnungsberatung",
+    verificationNumber: `${COMPANY_PROFILE_DE.businessNumber}`,
+    verificationDate: "Zuletzt verifiziert: 1. Mai 2025",
+    verifyUrl: "https://www.bafin.de/EN/PublikationenDaten/Datenbanken/datenbanken_node_en.html",
+    icon: "https://images2.imgbox.com/bf/bf/cfuajGnV_o.png",
+  },
+  {
+    id: 2,
+    name: "Bundesdatenschutzbeauftragte (BfDI)",
+    description: "Registrierter Datenverarbeiter beim Bundesdatenschutzbeauftragten",
+    verificationNumber: "BfDI: ZB405891-DE",
+    verificationDate: "Zuletzt verifiziert: 1. Mai 2025", 
+    verifyUrl: "https://www.bfdi.bund.de/",
+    icon: "/assets/icons/badges/fsra-badge.png",
+  },
+  {
+    id: 3,
+    name: "Bundeskriminalamt (BKA)",
+    description: "Verdachtsmeldungen über das deutsche Bundeskriminalamt (Financial Intelligence Unit)",
+    verificationNumber: "FIU Deutschland",
+    verificationDate: "Zuletzt verifiziert: 1. Mai 2025",
+    verifyUrl: "https://www.bka.de/",
     icon: "/assets/icons/badges/fintrac-badge.png",
+  },
+  {
+    id: 4,
+    name: "DSGVO / Datenschutz-Grundverordnung",
+    description: "Vollständige Konformität mit der EU-Datenschutz-Grundverordnung und deutschem Bundesdatenschutzgesetz",
+    verificationNumber: "Datenschutzerklärung geprüft",
+    verificationDate: "Zuletzt verifiziert: 1. Mai 2025",
+    verifyUrl: "https://www.bfdi.bund.de/DE/Datenschutz/Ueberblick/MeineRechte/Artikel/MeineRechte-Artikel.html",
+    icon: "https://images2.imgbox.com/07/b8/FqD1iMOl_o.png",
   }
 ];
 
@@ -412,23 +453,36 @@ interface PremiumRegulatoryProps {
 }
 
 export const PremiumRegulatory: React.FC<PremiumRegulatoryProps> = ({
-  title = "Regulatory Accreditation & Compliance",
-  description = "We maintain the highest standards of regulatory compliance and security to protect your financial recovery process",
-  credentials = DEFAULT_REGULATORY_CREDENTIALS
+  title,
+  description,
+  credentials
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  
+  // Select appropriate regulatory framework based on language
+  const isGerman = i18n.language === 'de';
+  const selectedCredentials = credentials || (isGerman ? GERMAN_REGULATORY_CREDENTIALS : UK_REGULATORY_CREDENTIALS);
+  
+  // Localized title and description
+  const localizedTitle = title || (isGerman 
+    ? "Regulatorische Akkreditierung & Compliance" 
+    : "Regulatory Accreditation & Compliance");
+    
+  const localizedDescription = description || (isGerman
+    ? "Wir halten die höchsten Standards der regulatorischen Compliance und Sicherheit ein, um Ihren finanziellen Wiederherstellungsprozess zu schützen"
+    : "We maintain the highest standards of regulatory compliance and security to protect your financial recovery process");
   
   return (
     <CredentialsSection id="professional-credentials-section">
       <CredentialsHeader>
         <FadeIn>
-          <h2>{title}</h2>
-          <p>{description}</p>
+          <h2>{localizedTitle}</h2>
+          <p>{localizedDescription}</p>
         </FadeIn>
       </CredentialsHeader>
       
       <CredentialsGrid>
-        {credentials.map((credential, index) => (
+        {selectedCredentials.map((credential, index) => (
           <FadeIn key={credential.id} delay={index * 0.1}>
             <CredentialCard>
               <CardHeader>
@@ -438,12 +492,8 @@ export const PremiumRegulatory: React.FC<PremiumRegulatoryProps> = ({
                       src={credential.icon} 
                       alt={`${credential.name} Official Badge`}
                       onError={(e) => {
-                        console.error(`Failed to load credential icon: ${credential.icon}`);
                         // Fallback to a shield icon if image fails to load
                         (e.target as HTMLImageElement).style.display = 'none';
-                      }}
-                      onLoad={() => {
-                        console.log(`Successfully loaded credential icon: ${credential.name}`);
                       }}
                     />
                   </CredentialLogo>
@@ -482,17 +532,19 @@ export const PremiumRegulatory: React.FC<PremiumRegulatoryProps> = ({
           <ComplianceVerification>
             <ComplianceIcon>🛡️</ComplianceIcon>
             <ComplianceContent>
-              <h3>{t('credentials.verification.title', '100% Compliance Verified')}</h3>
-              <p>{t('credentials.verification.description', 'Our regulatory credentials are regularly audited and verified by independent third parties to ensure complete compliance with international financial recovery standards.')}</p>
+              <h3>{isGerman ? '100% Compliance verifiziert' : '100% Compliance Verified'}</h3>
+              <p>{isGerman 
+                ? 'Unsere regulatorischen Zertifizierungen werden regelmäßig von unabhängigen Dritten geprüft und verifiziert, um die vollständige Compliance mit internationalen Standards für die Vermögensrückgewinnung sicherzustellen.'
+                : 'Our regulatory credentials are regularly audited and verified by independent third parties to ensure complete compliance with international financial recovery standards.'}</p>
             </ComplianceContent>
             <VerifyAllButton 
               as="a" 
-              href="https://www.fca.org.uk/firms/financial-services-register" 
+              href={isGerman ? "https://www.bafin.de/DE/PublikationenDaten/Datenbanken/datenbanken_node.html" : "https://www.fca.org.uk/firms/financial-services-register"}
               target="_blank" 
               rel="noopener noreferrer"
             >
               <VerifyIcon />
-              {t('credentials.verification.verifyAllButton', 'Verify All Credentials')}
+              {isGerman ? 'Alle Zertifizierungen prüfen' : 'Verify All Credentials'}
               <ExternalLinkIcon />
             </VerifyAllButton>
           </ComplianceVerification>

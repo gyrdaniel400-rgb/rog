@@ -10,8 +10,8 @@
   },
   "meta": {
     "siteName": "Recovery Office - Asset Recovery Specialists",
-    "description": "Contact Canada's leading financial recovery specialists. Free consultation available. CIRO regulated business number: 877332510.",
-    "keywords": "asset recovery, financial fraud recovery, cryptocurrency recovery, investment fraud, Canada, CIRO regulated"
+    "description": "Contact the UK's leading financial recovery specialists. Free consultation available. FCA regulated firm.",
+    "keywords": "asset recovery, financial fraud recovery, cryptocurrency recovery, investment fraud, UK, FCA regulated"
   },
   "common": {
     "learnMore": "Learn More",
@@ -98,7 +98,7 @@
     "info": {
       "address": {
         "title": "Office Address",
-        "value": "Suite 2700, 1 First Canadian Place, Toronto, ON M5X 1A4"
+        "value": "30 St Mary Axe, London EC3A 8EP"
       },
       "email": {
         "title": "Email",
@@ -185,9 +185,9 @@
     "ourTeam": "Our Team",
     "contactUs": "Contact Us",
     "bookConsultation": "Book Consultation",
-    "ciroRegulated": "CIRO Regulated",
-    "pipedaCompliant": "PIPEDA Compliant",
-    "cybersecureCanada": "Cybersecure Canada Certified",
+      "ciroRegulated": "FCA Regulated",
+      "pipedaCompliant": "UK GDPR Compliant",
+      "cybersecureCanada": "Cyber Essentials Certified",
     "ctaTitle": "Ready to start your recovery journey?",
     "ctaSubtitle": "Schedule a consultation today and discover how our regulatory-compliant approaches can help you recover your financial assets."
   },
@@ -197,8 +197,8 @@
   },
   "footer": {
     "company": {
-      "name": "Recovery Office Canada",
-      "description": "Professional asset recovery specialists serving clients across Canada.",
+      "name": "Recovery Office",
+      "description": "Professional asset recovery specialists serving clients across the United Kingdom.",
       "aboutUs": "About Us",
       "ourTeam": "Our Team",
       "contactUs": "Contact Us",
@@ -213,7 +213,7 @@
     },
     "contactInformation": {
       "title": "Contact Information",
-      "address": "Suite 2700, 1 First Canadian Place, Toronto, ON M5X 1A4",
+      "address": "30 St Mary Axe, London EC3A 8EP",
       "email": "contact@recovery-office.com"
     },
     "resources": {
@@ -223,6 +223,6 @@
       "emergencyConsultation": "Emergency Consultation",
       "clientPortal": "Client Portal"
     },
-    "copyright": "© 2024 Recovery Office Canada. All rights reserved. Incorporated in Ontario, Canada."
+    "copyright": "© 2024 Recovery Office. All rights reserved. Registered in England and Wales."
   }
 } 

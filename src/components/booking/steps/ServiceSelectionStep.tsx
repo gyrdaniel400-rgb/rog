@@ -32,19 +32,7 @@ export const ServiceSelectionStep: React.FC<ServiceSelectionStepProps> = ({
   // CRITICAL FIX: Use real services from BookingContext instead of hardcoded fake ones
   const services = bookingContext.availableServices || [];
 
-  // 🇩🇪 FORCE CONSOLE VERIFICATION - GERMAN LANGUAGE CHECK
-  console.log('🇩🇪 LANGUAGE CHECK:', i18n.language);
-  console.log('🇩🇪 SHOULD SHOW GERMAN:', i18n.language === 'de');
-  
-  if (i18n.language === 'de') {
-    console.log('🇩🇪 GERMAN ACTIVE - Cards should show German text');
-  } else {
-    console.log('🇬🇧 ENGLISH ACTIVE - Cards should show English text');
-  }
 
-  console.log('[ServiceSelection] Available services:', services);
-  console.log('[ServiceSelection] Services count:', services.length);
-  console.log('[ServiceSelection] Current language:', i18n.language);
 
   // 🇩🇪 FORCE GERMAN TRANSLATION - HARDCODED APPROACH
   const getServiceTitle = (serviceName: string): string => {

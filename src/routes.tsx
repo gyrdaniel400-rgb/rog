@@ -26,6 +26,11 @@ const TermsOfServicePageEnhanced = lazy(() => import('./pages/legal/TermsOfServi
 const Terms = lazy(() => import('./pages/legal/Terms'));
 const DataSecurityPage = lazy(() => import('./pages/DataSecurity/DataSecurityPage').then(module => ({ default: module.DataSecurityPage })));
 const Accessibility = lazy(() => import('./pages/legal/Accessibility'));
+
+// German legal pages - lazy loaded
+const ImpressumPage = lazy(() => import('./pages/legal/Impressum/ImpressumPage').then(module => ({ default: module.ImpressumPage })));
+const AGBPage = lazy(() => import('./pages/legal/AGB/AGBPage').then(module => ({ default: module.AGBPage })));
+const DatenschutzPage = lazy(() => import('./pages/legal/Datenschutz/DatenschutzPage').then(module => ({ default: module.DatenschutzPage })));
 const ComponentTest = lazy(() => import('./pages/ComponentTest/ComponentTest'));
 
 // Auth pages - lazy loaded
@@ -240,6 +245,38 @@ const AppRoutes: React.FC = () => {
           <ErrorBoundary>
             <Suspense fallback={<LoadingFallback message="Loading Accessibility..." />}>
               <Accessibility />
+            </Suspense>
+          </ErrorBoundary>
+        }
+      />
+      
+      {/* German Legal Pages */}
+      <Route
+        path="/impressum"
+        element={
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingFallback message="Loading Impressum..." />}>
+              <ImpressumPage />
+            </Suspense>
+          </ErrorBoundary>
+        }
+      />
+      <Route
+        path="/agb"
+        element={
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingFallback message="Loading AGB..." />}>
+              <AGBPage />
+            </Suspense>
+          </ErrorBoundary>
+        }
+      />
+      <Route
+        path="/datenschutz"
+        element={
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingFallback message="Loading Datenschutz..." />}>
+              <DatenschutzPage />
             </Suspense>
           </ErrorBoundary>
         }

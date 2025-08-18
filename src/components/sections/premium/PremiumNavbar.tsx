@@ -6,6 +6,7 @@ import { Container } from '../../../design-system/components/layout/Container';
 import { RecoveryOfficeLogo } from '../../branding';
 import LanguageSwitcher from '../../common/LanguageSwitcher';
 import { COMPANY_PROFILE_CA } from '../../../constants/companyProfile.ca';
+import { ThemeToggle } from '../../theme/ThemeToggle';
 
 // --- TopBar for regulatory info ---
 const TopBar = styled.div`
@@ -132,7 +133,7 @@ const DropdownMenu = styled.div<{ $open: boolean }>`
   top: 110%;
   left: 0;
   min-width: 320px;
-  background: ${({ theme }) => theme.colors.background[50]};
+  background: ${({ theme }) => theme.colors.background?.primary || '#FFFFFF'};
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(10,33,79,0.13), 0 1.5px 0 #D4AF37;
   padding: 16px 0;
@@ -157,7 +158,7 @@ const DropdownItem = styled(Link)`
   transition: background 0.15s, color 0.15s;
   outline: none;
   &:hover, &:focus {
-    background: ${({ theme }) => theme.colors.background[100]};
+    background: ${({ theme }) => theme.colors.background?.secondary || '#F7FAFC'};
     color: ${({ theme }) => theme.colors.accent.gold};
     text-decoration: underline;
   }
@@ -265,7 +266,7 @@ const MobileDropdownToggle = styled.button<{ $open: boolean }>`
 const MobileDropdownMenu = styled.div<{ $open: boolean }>`
   display: ${({ $open }) => ($open ? 'flex' : 'none')};
   flex-direction: column;
-  background: ${({ theme }) => theme.colors.background[100]};
+  background: ${({ theme }) => theme.colors.background?.secondary || '#F7FAFC'};
   border-radius: 0 0 12px 12px;
   box-shadow: 0 4px 16px rgba(10,33,79,0.10);
   margin: 0 0 8px 0;
@@ -281,7 +282,7 @@ const MobileDropdownItem = styled(Link)`
   border: none;
   outline: none;
   &:hover, &:focus {
-    background: ${({ theme }) => theme.colors.background[200]};
+    background: ${({ theme }) => theme.colors.background?.tertiary || '#EDF2F7'};
     color: ${({ theme }) => theme.colors.accent.gold};
     text-decoration: underline;
   }
@@ -371,7 +372,7 @@ export const PremiumNavbar: React.FC = () => {
     <>
       {/* TopBar with emergency contact */}
       <TopBar>
-        CIRO Regulated • Business No: {COMPANY_PROFILE_CA.businessNumber} • Emergency: <a href="/booking" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Book Consultation</a>
+        FCA Regulated • {COMPANY_PROFILE_CA.businessNumber} • Emergency: <a href="/booking" style={{ color: '#D4AF37', textDecoration: 'underline' }}>Book Consultation</a>
       </TopBar>
       <NavbarWrapper $scrolled={scrolled}>
         <NavInner>
@@ -425,6 +426,11 @@ export const PremiumNavbar: React.FC = () => {
             <NavLinkStyled to="/contact" $active={location.pathname.startsWith('/contact')}>
               {t('navigation.contact', 'Contact')}
             </NavLinkStyled>
+            
+            {/* Theme Toggle for Desktop */}
+            <ThemeToggleWrapper>
+              <ThemeToggle showLabel={false} />
+            </ThemeToggleWrapper>
             
             {/* Language Switcher for Desktop */}
             <LanguageSwitcherWrapper>
@@ -503,6 +509,11 @@ export const PremiumNavbar: React.FC = () => {
               {t('navigation.contact', 'Contact')}
             </NavLinkStyled>
             
+            {/* Theme Toggle for Mobile */}
+            <MobileThemeToggleWrapper>
+              <ThemeToggle showLabel={true} />
+            </MobileThemeToggleWrapper>
+            
             {/* Language Switcher for Mobile */}
             <MobileLanguageSwitcherWrapper>
               <Suspense fallback={<div>Loading...</div>}>
@@ -522,15 +533,34 @@ export const PremiumNavbar: React.FC = () => {
 export default PremiumNavbar;
 
 // Add new styled components after the existing ones
-const LanguageSwitcherWrapper = styled.div`
+const ThemeToggleWrapper = styled.div`
   display: flex;
   align-items: center;
-  margin-left: 16px;
+  margin-left: 12px;
   margin-right: 8px;
   
   @media (max-width: 900px) {
     display: none;
   }
+`;
+
+const LanguageSwitcherWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+  margin-right: 8px;
+  
+  @media (max-width: 900px) {
+    display: none;
+  }
+`;
+
+const MobileThemeToggleWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 `;
 
 const MobileLanguageSwitcherWrapper = styled.div`

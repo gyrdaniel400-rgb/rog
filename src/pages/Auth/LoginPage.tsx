@@ -111,7 +111,7 @@ export const LoginPage: React.FC = () => {
   const testBackendConnection = async () => {
     try {
       const healthEndpoint = 'https://recovery-office-backend-production.up.railway.app/api/health';
-      console.log('[Login] Testing backend connectivity:', healthEndpoint);
+
       
       const response = await fetch(healthEndpoint, { 
         method: 'GET',
@@ -126,14 +126,14 @@ export const LoginPage: React.FC = () => {
       
       if (response.ok) {
         const data = await response.json();
-        console.log('[Login] Backend health check:', data);
+
         return true;
       } else {
-        console.error('[Login] Backend health check failed:', response.status);
+
         return false;
       }
     } catch (error) {
-      console.error('[Login] Backend connection test failed:', error);
+
       return false;
     }
   };
@@ -147,7 +147,7 @@ export const LoginPage: React.FC = () => {
     // First test backend connectivity
     const isBackendAvailable = await testBackendConnection();
     if (!isBackendAvailable) {
-      console.error('[Login] Backend unavailable, cannot proceed with login');
+
       setError('Cannot connect to authentication server. Please try again later.');
       setLoading(false);
       return;
@@ -155,10 +155,7 @@ export const LoginPage: React.FC = () => {
 
     try {
       // Always authenticate with backend to establish session
-      console.log('[Login] Authenticating with backend...', {
-        email: credentials.username.trim().toLowerCase(),
-        url: 'https://recovery-office-backend-production.up.railway.app/api/auth/login'
-      });
+
       const loginResponse = await fetch('https://recovery-office-backend-production.up.railway.app/api/auth/login', {
         method: 'POST',
         credentials: 'include',
@@ -172,23 +169,23 @@ export const LoginPage: React.FC = () => {
         })
       });
 
-      console.log('[Login] Backend response status:', loginResponse.status, 'OK:', loginResponse.ok);
+
 
       // Get response body regardless of status to see error details
       let responseData;
       try {
         responseData = await loginResponse.json();
-        console.log('[Login] Response data:', responseData);
+
       } catch (parseError) {
-        console.error('[Login] Failed to parse response:', parseError);
+
         const textResponse = await loginResponse.text();
-        console.log('[Login] Raw response text:', textResponse);
+
       }
 
       if (loginResponse.ok) {
         // We already parsed the response above
         const result = responseData;
-        console.log('[Login] Backend authentication successful, token present:', !!result.token || !!(result.data && result.data.tokens && result.data.tokens.accessToken));
+
         
         // Store JWT/token if provided by backend
         if (result.token) {
@@ -196,7 +193,7 @@ export const LoginPage: React.FC = () => {
         } else if (result.data && result.data.tokens && result.data.tokens.accessToken) {
           // Handle nested token structure from backend
           localStorage.setItem('recovery-office-token', result.data.tokens.accessToken);
-          console.log('[Login] Stored nested token from result.data.tokens');
+
         }
         // Also store user data if returned
         if (result.data && result.data.user) {
@@ -214,7 +211,7 @@ export const LoginPage: React.FC = () => {
       } else {
         // We already parsed the response above
         const errorResult = responseData;
-        console.error('[Login] Backend authentication failed:', errorResult, 'Status:', loginResponse.status);
+
         
         if (loginResponse.status === 401) {
           setError('Invalid email or password. Please try again.');
@@ -230,7 +227,7 @@ export const LoginPage: React.FC = () => {
         }
       }
     } catch (error) {
-      console.error('[Login] Authentication error:', error instanceof Error ? error.message : error);
+
       setError('Connection error. Please check your internet connection and try again.');
     }
 

@@ -2,37 +2,51 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import { PREMIUM_SPACING } from '../../../design-system/tokens';
+import { PREMIUM_COLORS } from '../../../design-system/tokens/colors.premium';
 import { Container } from '../../../design-system/components/layout/Container';
 import { Grid } from '../../../design-system/components/layout/Grid';
 import { GridItem } from '../../../design-system/components/layout/GridItem';
 
 const PanelSection = styled.section`
-  padding: ${PREMIUM_SPACING.xl}px 0;
-  background-color: ${props => props.theme.colors.primary[900]};
+  padding: ${PREMIUM_SPACING.xxxl}px 0;
+  background: ${props => props.theme.gradients?.regulatory || 'linear-gradient(135deg, #0A4021 0%, #2c5282 40%, #081A3D 100%)'};
+  position: relative;
   color: white;
+
+  /* subtle premium pattern overlay for depth without hurting contrast */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: ${props => props.theme.patterns?.subtle || 'radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.06) 0%, transparent 45%), radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.04) 0%, transparent 50%), linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03))'};
+    pointer-events: none;
+  }
 `;
 
 const PanelTitle = styled.h2`
-  font-size: 1.75rem;
-  font-weight: 600;
-  margin-bottom: ${PREMIUM_SPACING.md}px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: ${PREMIUM_SPACING.xl}px;
   text-align: center;
-  color: white;
+  color: ${PREMIUM_COLORS.BASE_COLORS.ivory[50]};
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 `;
 
 const CredentialCard = styled.div`
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: ${PREMIUM_SPACING.lg}px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  padding: ${PREMIUM_SPACING.xl}px ${PREMIUM_SPACING.lg}px;
   height: 100%;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: transform 0.3s ease;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
   }
 `;
 
@@ -43,6 +57,8 @@ const IconContainer = styled.div`
   align-items: center;
   justify-content: center;
   padding: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
   
   img {
     max-height: 100%;
@@ -59,24 +75,24 @@ const IconContainer = styled.div`
 `;
 
 const CredentialTitle = styled.h3`
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 700;
   margin-bottom: ${PREMIUM_SPACING.sm}px;
-  color: white;
+  color: ${PREMIUM_COLORS.BASE_COLORS.ivory[50]};
 `;
 
 const CredentialDescription = styled.p`
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
 `;
 
 const DisclaimerText = styled.p`
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
   text-align: center;
-  margin-top: ${PREMIUM_SPACING.xl}px;
+  margin-top: ${PREMIUM_SPACING.xxxl}px;
   font-style: italic;
 `;
 
@@ -85,10 +101,10 @@ const RegistrationNumber = styled.div`
   align-items: center;
   margin-top: ${PREMIUM_SPACING.sm}px;
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.95);
   
   svg {
     margin-right: 6px;

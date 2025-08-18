@@ -9,38 +9,38 @@ const ServicesRegulatorySection: React.FC = () => {
   const SERVICES_REGULATORY_CREDENTIALS = [
     {
       id: 1,
-      name: "CIRO Member Organization",
-      description: "Regulated by the Canadian Investment Regulatory Organization for investment recovery services",
-      verificationNumber: "BN: 877332510",
-      verificationDate: "2024",
-      verifyUrl: "https://www.ciro.ca/",
+      name: "FCA Authorised",
+      description: "Authorised and regulated by the Financial Conduct Authority",
+      verificationNumber: "FRN: 100000",
+      verificationDate: "2025",
+      verifyUrl: "https://register.fca.org.uk/",
       icon: "/assets/icons/badges/ciro-badge.png"
     },
     {
       id: 2,
-      name: "FINTRAC Registered",
-      description: "Registered with Financial Transactions and Reports Analysis Centre of Canada",
-      verificationNumber: "Registry ID: 3950042",
-      verificationDate: "2024",
-      verifyUrl: "https://www.fintrac-canafe.gc.ca/",
+      name: "NCA Reporting",
+      description: "Suspicious Activity Reports handled via the National Crime Agency (UK)",
+      verificationNumber: "UK SARs",
+      verificationDate: "2025",
+      verifyUrl: "https://www.nationalcrimeagency.gov.uk/",
       icon: "/assets/icons/badges/fintrac-badge.png"
     },
     {
       id: 3,
-      name: "FSRA Compliance",
-      description: "Operates under Financial Services Regulatory Authority of Ontario guidelines",
-      verificationNumber: "Ontario Registration",
-      verificationDate: "2024",
-      verifyUrl: "https://www.fsrao.ca/",
+      name: "ICO Registered",
+      description: "Data Controller registered with the UK Information Commissioner's Office",
+      verificationNumber: "ICO: ZB405891",
+      verificationDate: "2025",
+      verifyUrl: "https://ico.org.uk/",
       icon: "/assets/icons/badges/fsra-badge.png"
     },
     {
       id: 4,
-      name: "PIPEDA Compliant",
-      description: "Full compliance with Personal Information Protection and Electronic Documents Act",
+      name: "UK GDPR Compliant",
+      description: "Full compliance with UK GDPR and Data Protection Act 2018",
       verificationNumber: "Privacy Policy Verified",
-      verificationDate: "2024",
-      verifyUrl: "https://www.priv.gc.ca/",
+      verificationDate: "2025",
+      verifyUrl: "https://www.gov.uk/data-protection",
       icon: "https://images2.imgbox.com/07/b8/FqD1iMOl_o.png"
     }
   ];

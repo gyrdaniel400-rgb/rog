@@ -16,6 +16,18 @@ export const formatCurrencyCAD = (amount: number): string => {
 };
 
 /**
+ * Format a number as British Pounds (GBP) with no unnecessary decimal places.
+ * Example: `formatCurrencyGBP(750000)` → `£750,000`
+ */
+export const formatCurrencyGBP = (amount: number): string => {
+  return new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: 'GBP',
+    minimumFractionDigits: 0,
+  }).format(amount);
+};
+
+/**
  * Generic helper that formats any amount in a given currency and locale.
  * Falls back to the browsers default locale if `locale` is not provided.
  */

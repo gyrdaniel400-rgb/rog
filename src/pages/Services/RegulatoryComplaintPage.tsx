@@ -1,6 +1,6 @@
 import React from 'react';
 import { ServiceDetailTemplate } from './ServiceDetailTemplate';
-import { formatCurrencyCAD } from '../../utils/formatters';
+import { formatCurrencyGBP } from '../../utils/formatters';
 
 export const RegulatoryComplaintPage: React.FC = () => {
   const serviceData = {
@@ -44,14 +44,14 @@ export const RegulatoryComplaintPage: React.FC = () => {
       recovery: "Success Fee Only"
     },
     successRate: "89%",
-    averageRecovery: formatCurrencyCAD(142500).replace('.00', '') + "+",
+    averageRecovery: formatCurrencyGBP(142500).replace('.00', '') + "+",
     testimonial: {
-      text: `Their expertise in regulatory procedures resulted in ${formatCurrencyCAD(67500)} compensation that I never thought possible.`,
-      author: "David R., Montreal",
-      amount: formatCurrencyCAD(67500)
+      text: `Their expertise in regulatory procedures resulted in ${formatCurrencyGBP(67500)} compensation that I never thought possible.`,
+      author: "David R., London",
+      amount: formatCurrencyGBP(67500)
     },
     seoTitle: "Regulatory Complaint Assistance | FCA Complaints | Recovery Office UK",
-    seoDescription: "Regulatory complaint assistance. File CIRO complaints, ombudsman services. Expert regulatory enforcement. Contact us for consultation.",
+    seoDescription: "Regulatory complaint assistance. File FCA complaints, ombudsman services. Expert regulatory enforcement. Contact us for consultation.",
     seoKeywords: "regulatory complaint assistance, FCA complaints, financial ombudsman service, regulatory enforcement, compensation claims, professional misconduct, compliance violations"
   };
 

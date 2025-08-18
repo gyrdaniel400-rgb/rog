@@ -9,9 +9,9 @@
     "regulatorList": "{{regulatorList}}"
   },
   "meta": {
-    "siteName": "Recovery Office Canada - Spécialistes en récupération d'actifs",
-    "description": "Contactez les spécialistes en récupération financière du Canada. Consultation gratuite disponible. Numéro d'entreprise réglementé OCRCI : 877332510.",
-    "keywords": "récupération d'actifs, récupération de fraude financière, récupération de cryptomonnaie, fraude d'investissement, Canada, réglementé OCRCI"
+    "siteName": "Recovery Office - Spécialistes en récupération d'actifs",
+    "description": "Contactez les principaux spécialistes britanniques en récupération financière. Consultation gratuite. Société réglementée par la FCA.",
+    "keywords": "récupération d'actifs, récupération de fraude financière, récupération de cryptomonnaie, fraude d'investissement, Royaume-Uni, réglementé FCA"
   },
   "hero": {
     "title": "Récupérez vos actifs perdus",
@@ -32,8 +32,8 @@
   "footer": {
     "company": {
       "title": "Entreprise",
-      "name": "Recovery Office Canada",
-      "description": "Spécialistes professionnels en récupération d'actifs servant les clients à travers le Canada.",
+      "name": "Recovery Office",
+      "description": "Spécialistes professionnels en récupération d'actifs au Royaume-Uni.",
       "aboutUs": "À propos de nous",
       "ourTeam": "Notre équipe",
       "contactUs": "Nous contacter",
@@ -48,7 +48,7 @@
     },
     "contactInformation": {
       "title": "Informations de contact",
-      "address": "Suite 2700, 1 First Canadian Place, Toronto, ON M5X 1A4",
+      "address": "30 St Mary Axe, London EC3A 8EP",
       "email": "contact@recovery-office.com"
     },
     "resources": {
@@ -59,8 +59,8 @@
       "clientPortal": "Portail client"
     },
     "accessibility": "Accessibilité",
-    "copyright": "© 2024 Recovery Office Canada. Tous droits réservés. Incorporée en Ontario, Canada.",
-    "regulatoryDisclaimer": "Réglementé par CIRO. Recovery Office fournit des services professionnels de récupération d'actifs financiers à travers le Canada. Toutes les opérations sont menées dans le cadre des réglementations fédérales et provinciales canadiennes.",
+    "copyright": "© 2024 Recovery Office. Tous droits réservés. Enregistré en Angleterre et au pays de Galles.",
+    "regulatoryDisclaimer": "Réglementé par la FCA. Recovery Office fournit des services professionnels de récupération d'actifs financiers au Royaume-Uni. Toutes les opérations sont menées dans le cadre des réglementations britanniques.",
     "generalDisclaimer": "Recovery Office se spécialise dans les services de récupération d'actifs financiers. Bien que nous maintenions des taux de succès élevés, les résultats de récupération dépendent des circonstances individuelles de chaque cas. Toutes les consultations sont confidentielles et nous opérons sur une base 'pas de récupération, pas de frais' pour les cas qualifiés. Recovery Office s'engage à aider les victimes de fraude financière à récupérer leurs actifs volés par des moyens légaux et éthiques."
   }
 } 

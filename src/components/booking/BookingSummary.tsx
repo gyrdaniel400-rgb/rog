@@ -167,15 +167,15 @@ const BookingSummary: React.FC = () => {
         
         <Section>
           <SectionTitle>Services Booked</SectionTitle>
-          {selectedServices.map(service => (
+              {selectedServices.map(service => (
             <ServiceItem key={service.id}>
               <ServiceName>{service.name}</ServiceName>
-              <ServicePrice>${service.price?.toFixed(2) || 'N/A'}</ServicePrice>
+                  <ServicePrice>£{service.price?.toFixed(2) || 'N/A'}</ServicePrice>
             </ServiceItem>
           ))}
           <TotalRow>
             <span>Total</span>
-            <span>${totalPrice.toFixed(2)}</span>
+                <span>£{totalPrice.toFixed(2)}</span>
           </TotalRow>
         </Section>
         
@@ -223,7 +223,7 @@ const BookingSummary: React.FC = () => {
                 {clientInfo.approximateLossAmount && (
                   <ContentRow>
                     <Label>Loss Amount:</Label>
-                    <Value>${clientInfo.approximateLossAmount} CAD</Value>
+                    <Value>£{clientInfo.approximateLossAmount}</Value>
                   </ContentRow>
                 )}
                 {clientInfo.incidentDate && (
@@ -266,15 +266,15 @@ const BookingSummary: React.FC = () => {
           </ContentRow>
         ) : (
           <>
-            {selectedServices.map(service => (
+              {selectedServices.map(service => (
               <ServiceItem key={service.id}>
                 <ServiceName>{service.name}</ServiceName>
-                <ServicePrice>${service.price?.toFixed(2) || 'N/A'}</ServicePrice>
+                  <ServicePrice>£{service.price?.toFixed(2) || 'N/A'}</ServicePrice>
               </ServiceItem>
             ))}
             <TotalRow>
               <span>Total</span>
-              <span>${totalPrice.toFixed(2)}</span>
+                <span>£{totalPrice.toFixed(2)}</span>
             </TotalRow>
           </>
         )}
@@ -324,7 +324,7 @@ const BookingSummary: React.FC = () => {
               {clientInfo.approximateLossAmount && (
                 <ContentRow>
                   <Label>Loss Amount:</Label>
-                  <Value>${clientInfo.approximateLossAmount} CAD</Value>
+                  <Value>£{clientInfo.approximateLossAmount}</Value>
                 </ContentRow>
               )}
               {clientInfo.incidentDate && (

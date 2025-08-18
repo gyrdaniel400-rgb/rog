@@ -3,17 +3,17 @@ import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { COMPANY_PROFILE_CA } from '../../constants/companyProfile.ca';
-import { formatCurrencyCAD } from '../../utils/formatters';
+import { formatCurrencyGBP } from '../../utils/formatters';
 
 export const CryptocurrencyRecoveryPage: React.FC = () => {
   return (
     <Container>
       <Helmet>
-        <title>Cryptocurrency Recovery Services | Bitcoin Recovery | Recovery Office Canada</title>
-        <meta name="description" content="Canada's leading cryptocurrency recovery specialists. Recover stolen Bitcoin, Ethereum, and digital assets. Expert blockchain forensics. Contact us for consultation." />
+        <title>Cryptocurrency Recovery Services | Bitcoin Recovery | Recovery Office UK</title>
+        <meta name="description" content="The UK's leading cryptocurrency recovery specialists. Recover stolen Bitcoin, Ethereum, and digital assets. Expert blockchain forensics. Contact us for consultation." />
         <meta name="keywords" content="cryptocurrency recovery, Bitcoin recovery, Ethereum recovery, blockchain forensics, crypto theft recovery, exchange hack recovery, wallet theft, digital asset recovery" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Cryptocurrency Recovery Services | Recovery Office Canada" />
+        <meta property="og:title" content="Cryptocurrency Recovery Services | Recovery Office UK" />
         <meta property="og:description" content="Professional cryptocurrency recovery services with 89% success rate. Expert blockchain forensics and legal recovery." />
         <meta property="og:type" content="service" />
         <link rel="canonical" href="https://recovery-office-online.netlify.app/services/cryptocurrency-recovery" />
@@ -30,15 +30,15 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
             <BreadcrumbCurrent>Cryptocurrency Recovery</BreadcrumbCurrent>
           </Breadcrumb>
 
-          <HeroBadge>Canada's Leading Crypto Recovery Specialists</HeroBadge>
+          <HeroBadge>The UK's Leading Crypto Recovery Specialists</HeroBadge>
           <HeroTitle>Professional Cryptocurrency Recovery Services</HeroTitle>
           <HeroSubtitle>
-            Expert recovery of stolen Bitcoin, Ethereum, and other digital assets. Our specialized team has successfully recovered over {formatCurrencyCAD(22500000)} in cryptocurrency for victims of theft, scams, and exchange failures across Canada and internationally.
+            Expert recovery of stolen Bitcoin, Ethereum, and other digital assets. Our specialized team has successfully recovered over {formatCurrencyGBP(22500000)} in cryptocurrency for victims of theft, scams, and exchange failures across the UK and internationally.
           </HeroSubtitle>
           
           <HeroStats>
             <StatItem>
-              <StatNumber>{formatCurrencyCAD(22500000).replace('.00', '')}+</StatNumber>
+              <StatNumber>{formatCurrencyGBP(22500000).replace('.00', '')}+</StatNumber>
               <StatLabel>Crypto Recovered</StatLabel>
             </StatItem>
             <StatItem>
@@ -65,7 +65,7 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
           </HeroActions>
           
           <TrustIndicators>
-            <TrustItem>🛡️ CIRO Regulated</TrustItem>
+            <TrustItem>🛡️ FCA Regulated</TrustItem>
             <TrustItem>⚖️ Legal Compliance</TrustItem>
             <TrustItem>🔒 Confidential Service</TrustItem>
             <TrustItem>💰 No Recovery, No Fee</TrustItem>
@@ -97,7 +97,7 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
                 Expert recovery of stolen Bitcoin from exchange hacks, wallet compromises, romance scams, and fraudulent investment platforms. Our blockchain forensics team traces transactions across multiple addresses.
               </CardDescription>
               <RecoveryStats>
-                <StatLine>Average Recovery: {formatCurrencyCAD(270000)}</StatLine>
+                 <StatLine>Average Recovery: {formatCurrencyGBP(270000)}</StatLine>
                 <StatLine>Success Rate: 91%</StatLine>
                 <StatLine>Cases Handled: 450+</StatLine>
               </RecoveryStats>
@@ -110,7 +110,7 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
                 Specialized recovery of Ethereum, ERC-20 tokens, NFTs, and DeFi assets. We handle complex smart contract interactions and multi-signature wallet recoveries.
               </CardDescription>
               <RecoveryStats>
-                <StatLine>Average Recovery: {formatCurrencyCAD(142500)}</StatLine>
+                 <StatLine>Average Recovery: {formatCurrencyGBP(142500)}</StatLine>
                 <StatLine>Success Rate: 87%</StatLine>
                 <StatLine>Cases Handled: 320+</StatLine>
               </RecoveryStats>
@@ -123,7 +123,7 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
                 Recovery from failed, hacked, or fraudulent cryptocurrency exchanges. We work with international law enforcement and regulatory bodies for asset retrieval.
               </CardDescription>
               <RecoveryStats>
-                <StatLine>Average Recovery: {formatCurrencyCAD(330000)}</StatLine>
+                 <StatLine>Average Recovery: {formatCurrencyGBP(330000)}</StatLine>
                 <StatLine>Success Rate: 78%</StatLine>
                 <StatLine>Cases Handled: 280+</StatLine>
               </RecoveryStats>
@@ -136,7 +136,7 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
                 Investigation and recovery from cryptocurrency romance scams, fake ICOs, rug pulls, and fraudulent mining operations. Complete victim assistance and legal support.
               </CardDescription>
               <RecoveryStats>
-                <StatLine>Average Recovery: {formatCurrencyCAD(97500)}</StatLine>
+                 <StatLine>Average Recovery: {formatCurrencyGBP(97500)}</StatLine>
                 <StatLine>Success Rate: 82%</StatLine>
                 <StatLine>Cases Handled: 380+</StatLine>
               </RecoveryStats>
@@ -204,14 +204,14 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
           <TestimonialsGrid>
             <TestimonialCard>
               <TestimonialText>
-                "Recovery Office recovered {formatCurrencyCAD(510000)} worth of Bitcoin stolen in a romance scam. Their expertise and determination saved my retirement funds. Professional service throughout."
+                "Recovery Office recovered {formatCurrencyGBP(510000)} worth of Bitcoin stolen in a romance scam. Their expertise and determination saved my retirement funds. Professional service throughout."
               </TestimonialText>
               <TestimonialAuthor>
                 <AuthorInfo>
                   <AuthorName>Margaret T.</AuthorName>
-                  <AuthorLocation>Toronto, ON</AuthorLocation>
+                  <AuthorLocation>London, UK</AuthorLocation>
                 </AuthorInfo>
-                <RecoveryAmount>Recovered: {formatCurrencyCAD(510000)}</RecoveryAmount>
+                <RecoveryAmount>Recovered: {formatCurrencyGBP(510000)}</RecoveryAmount>
               </TestimonialAuthor>
             </TestimonialCard>
 
@@ -224,20 +224,20 @@ export const CryptocurrencyRecoveryPage: React.FC = () => {
                   <AuthorName>David Chen</AuthorName>
                   <AuthorLocation>Vancouver, BC</AuthorLocation>
                 </AuthorInfo>
-                <RecoveryAmount>Recovered: {formatCurrencyCAD(420000)}</RecoveryAmount>
+                <RecoveryAmount>Recovered: {formatCurrencyGBP(420000)}</RecoveryAmount>
               </TestimonialAuthor>
             </TestimonialCard>
 
             <TestimonialCard>
               <TestimonialText>
-                "Lost {formatCurrencyCAD(225000)} to a fake DeFi platform. Recovery Office's blockchain forensics team traced the funds and we recovered 85%. Highly recommended."
+                "Lost {formatCurrencyGBP(225000)} to a fake DeFi platform. Recovery Office's blockchain forensics team traced the funds and we recovered 85%. Highly recommended."
               </TestimonialText>
               <TestimonialAuthor>
                 <AuthorInfo>
                   <AuthorName>Sarah Williams</AuthorName>
-                  <AuthorLocation>Calgary, AB</AuthorLocation>
+                  <AuthorLocation>Manchester, UK</AuthorLocation>
                 </AuthorInfo>
-                <RecoveryAmount>Recovered: {formatCurrencyCAD(191250)}</RecoveryAmount>
+                <RecoveryAmount>Recovered: {formatCurrencyGBP(191250)}</RecoveryAmount>
               </TestimonialAuthor>
             </TestimonialCard>
           </TestimonialsGrid>

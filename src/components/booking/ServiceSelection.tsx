@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useBooking } from '../../context/BookingContext';
 import { ServiceData } from '../../types/service';
 import { ServicesAPI } from '../../services/servicesApi';
+import { formatCurrencyGBP } from '../../utils/formatters';
 
 import styled from 'styled-components';
 import { RecoveryOfficeTheme } from '../../design-system/types/theme.types';
@@ -110,16 +111,11 @@ const ServiceSelection: React.FC = () => {
         setLoading(true);
         setError(null);
         
-        console.log('[ServiceSelection] Fetching real services from production backend...');
-        
         const servicesAPI = new ServicesAPI();
         const realServices = await servicesAPI.getServices();
-        
-        console.log('[ServiceSelection] Real services loaded:', realServices.length);
         setServices(realServices);
         
       } catch (error) {
-        console.error('[ServiceSelection] Production error loading services:', error);
         setError(`Production Error: ${error instanceof Error ? error.message : 'Failed to load services from backend'}`);
         setServices([]); // No mock fallback - production should show error
       } finally {
@@ -180,7 +176,7 @@ const ServiceSelection: React.FC = () => {
             <ServiceDescription>{service.description}</ServiceDescription>
             <ServiceDetails>
               <ServiceDuration>{service.duration} min</ServiceDuration>
-              <ServicePrice>${service.price} CAD</ServicePrice>
+              <ServicePrice>{formatCurrencyGBP(Number(service.price))}</ServicePrice>
             </ServiceDetails>
           </ServiceCard>
         ))}

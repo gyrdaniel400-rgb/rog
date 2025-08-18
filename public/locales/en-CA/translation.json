@@ -9,9 +9,9 @@
     "regulatorList": "{{regulatorList}}"
   },
   "meta": {
-    "siteName": "Recovery Office Canada - Asset Recovery Specialists",
-    "description": "Contact Canada's leading financial recovery specialists. Free consultation available. CIRO regulated business number: 877332510.",
-    "keywords": "asset recovery, financial fraud recovery, cryptocurrency recovery, investment fraud, Canada, CIRO regulated"
+    "siteName": "Recovery Office - Asset Recovery Specialists",
+    "description": "Contact the UK's leading financial recovery specialists. Free consultation available. FCA regulated firm.",
+    "keywords": "asset recovery, financial fraud recovery, cryptocurrency recovery, investment fraud, UK, FCA regulated"
   },
   "hero": {
     "title": "Recover Your Lost Assets",
@@ -32,8 +32,8 @@
   "footer": {
     "company": {
       "title": "Company",
-      "name": "Recovery Office Canada",
-      "description": "Professional asset recovery specialists serving clients across Canada.",
+      "name": "Recovery Office",
+      "description": "Professional asset recovery specialists serving clients across the United Kingdom.",
       "aboutUs": "About Us",
       "ourTeam": "Our Team",
       "contactUs": "Contact Us",
@@ -48,7 +48,7 @@
     },
     "contactInformation": {
       "title": "Contact Information",
-      "address": "Suite 2700, 1 First Canadian Place, Toronto, ON M5X 1A4",
+      "address": "30 St Mary Axe, London EC3A 8EP",
       "email": "contact@recovery-office.com"
     },
     "resources": {
@@ -59,8 +59,8 @@
       "clientPortal": "Client Portal"
     },
     "accessibility": "Accessibility",
-    "copyright": "© 2024 Recovery Office Canada. All rights reserved. Incorporated in Ontario, Canada.",
-    "regulatoryDisclaimer": "Regulated by CIRO. Recovery Office provides professional financial asset recovery services across Canada. All operations are conducted within Canadian federal and provincial regulatory frameworks.",
+    "copyright": "© 2024 Recovery Office. All rights reserved. Registered in England and Wales.",
+    "regulatoryDisclaimer": "Authorised and regulated by the Financial Conduct Authority (FCA). Recovery Office provides professional financial asset recovery services across the United Kingdom. All operations are conducted within UK regulatory frameworks.",
     "generalDisclaimer": "Recovery Office specializes in financial asset recovery services. While we maintain high success rates, recovery outcomes depend on individual case circumstances. All consultations are confidential and we operate on a no recovery, no fee basis for qualifying cases. Recovery Office is committed to helping victims of financial fraud reclaim their stolen assets through legal and ethical means."
   }
 } 

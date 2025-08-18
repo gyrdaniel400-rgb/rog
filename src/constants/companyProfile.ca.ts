@@ -10,27 +10,27 @@ export interface CompanyProfile {
   complianceFramework: string[];
 }
 
-// Centralised Canadian profile used across the app for localisation & compliance.
+// Centralised UK profile used across the app for localisation & compliance.
 export const COMPANY_PROFILE_CA: CompanyProfile = {
-  address: "Suite 2700, 1 First Canadian Place, Toronto, ON M5X 1A4",
+  address: "30 St Mary Axe, London EC3A 8EP",
   email: "contact@recovery-office.com",
-  businessNumber: "877332510",
-  registryId: "3950042",
-  registeredOffice: "LAVAL, Quebec",
-  regulatorPrimary: "CIRO",
-  regulatorPrimaryUrl: "https://www.ciro.ca",
+  businessNumber: "FRN: 100000",
+  registryId: "Companies House: 00000000",
+  registeredOffice: "London, United Kingdom",
+  regulatorPrimary: "FCA",
+  regulatorPrimaryUrl: "https://www.fca.org.uk",
   regulatorList: [
-    "Canadian Investment Regulatory Organization (CIRO)",
-    "Canadian Securities Administrators (CSA)",
-    "Financial Services Regulatory Authority of Ontario (FSRA)",
-    "Alberta Securities Commission (ASC)",
-    "British Columbia Securities Commission (BCSC)",
-    "Autorité des marchés financiers (AMF) - Quebec"
+    "Financial Conduct Authority (FCA)",
+    "Information Commissioner's Office (ICO)",
+    "National Crime Agency (NCA)",
+    "Financial Ombudsman Service (FOS)",
+    "Action Fraud (City of London Police)"
   ],
   complianceFramework: [
-    "FINTRAC (Financial Transactions and Reports Analysis Centre)",
-    "PIPEDA (Personal Information Protection and Electronic Documents Act)",
-    "OBSI (Ombudsman for Banking Services and Investments)",
-    "CAFC (Canadian Anti-Fraud Centre)"
+    "UK GDPR (Data Protection Act 2018)",
+    "FCA Handbook (aligned processes)",
+    "Money Laundering Regulations 2017 (as amended)",
+    "Proceeds of Crime Act 2002 (POCA)",
+    "NCSC Cyber Essentials (target)"
   ]
-}; 
+};

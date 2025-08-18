@@ -167,45 +167,7 @@ const ConsultationTableWrapper = styled.div`
   }
 `;
 
-// Debug component to identify background issues (remove after fixes)
-const BackgroundDebugger: React.FC = () => {
-  React.useEffect(() => {
-    console.log('🔍 BACKGROUND DEBUG:');
-    console.log('Page scroll position:', window.scrollY);
-    console.log('Viewport dimensions:', window.innerWidth, 'x', window.innerHeight);
-    console.log('Document height:', document.body.scrollHeight);
-    
-    // Check for missing background styles
-    const elements = document.querySelectorAll('[class*="background"], [style*="background"]');
-    elements.forEach(el => {
-      const styles = window.getComputedStyle(el);
-      console.log('Element background:', styles.background);
-      console.log('Background image:', styles.backgroundImage);
-      console.log('Background attachment:', styles.backgroundAttachment);
-    });
-    
-    // Monitor scroll events for background issues
-    const handleScroll = () => {
-      const consultationTable = document.querySelector('.consultation-table');
-      const credentialsSection = document.querySelector('.credentials-section');
-      
-      if (consultationTable) {
-        const styles = window.getComputedStyle(consultationTable);
-        console.log('Consultation table background on scroll:', styles.backgroundColor);
-      }
-      
-      if (credentialsSection) {
-        const styles = window.getComputedStyle(credentialsSection);
-        console.log('Credentials section background on scroll:', styles.backgroundColor);
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  
-  return null;
-};
+
 
 /**
  * Services Page Component
@@ -218,7 +180,10 @@ const BackgroundDebugger: React.FC = () => {
  * BACKGROUND FIXED: Comprehensive background stability implementation
  */
 const ServicesPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  
+  // Language-aware regulatory framework
+  const isGerman = i18n.language === 'de';
   
   // Service data - mapped to be compatible with the Service interface
   const services: Service[] = [
@@ -312,27 +277,32 @@ const ServicesPage: React.FC = () => {
   return (
     <ServicesPageWrapper className="services-page">
       <ServicesGlobalStyles />
-      <BackgroundDebugger />
       
       <Box as={'main'}>
         {/* SEO Optimization - Critical for Google Ads */}
         <DynamicSEO 
           page="services"
-          customTitle="Financial Recovery Services | Recovery Office Canada"
-          customDescription="Professional financial recovery specialists. Expert cryptocurrency recovery, investment fraud assistance, and scam resolution. CIRO regulated."
-          customKeywords="financial recovery services, cryptocurrency recovery, investment fraud recovery, financial scam recovery, regulatory assistance, CIRO regulated, Canada"
+          customTitle={isGerman 
+            ? "Vermögensrückgewinnungsdienste | Recovery Office Deutschland"
+            : "Financial Recovery Services | Recovery Office UK"}
+          customDescription={isGerman
+            ? "Professionelle Spezialisten für Vermögensrückgewinnung. Expertenhafte Kryptowährungsrückgewinnung, Anlagebetrug-Hilfe und Betrugsauflösung. BaFin reguliert."
+            : "Professional financial recovery specialists. Expert cryptocurrency recovery, investment fraud assistance, and scam resolution. FCA regulated."}
+          customKeywords={isGerman
+            ? "Vermögensrückgewinnungsdienste, Kryptowährungsrückgewinnung, Anlagebetrug-Rückgewinnung, Finanzbetrug-Rückgewinnung, regulatorische Unterstützung, BaFin reguliert, Deutschland"
+            : "financial recovery services, cryptocurrency recovery, investment fraud recovery, financial scam recovery, regulatory assistance, FCA regulated, UK"}
           isTransactional={false}
           structuredData={{
             "@context": "https://schema.org",
             "@type": "Service",
-            "name": "Financial Recovery Services",
+            "name": isGerman ? "Vermögensrückgewinnungsdienste" : "Financial Recovery Services",
             "provider": {
               "@type": "FinancialService",
-              "name": "Recovery Office",
+              "name": isGerman ? "Recovery Office Deutschland" : "Recovery Office",
               "hasCredential": {
                 "@type": "EducationalOccupationalCredential",
-                "name": "CIRO Authorization",
-                "credentialCategory": "Financial Services Authorization"
+                "name": isGerman ? "BaFin Registrierung" : "FCA Authorisation",
+                "credentialCategory": isGerman ? "Deutsche Finanzdienstleistungsautorisierung" : "Financial Services Authorization"
               }
             },
             "serviceType": [
@@ -343,7 +313,7 @@ const ServicesPage: React.FC = () => {
             ],
             "areaServed": {
               "@type": "Country",
-              "name": "Canada"
+              "name": isGerman ? "Deutschland" : "United Kingdom"
             },
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
@@ -356,7 +326,7 @@ const ServicesPage: React.FC = () => {
                   "description": service.description
                 },
                 "price": service.pricing.initial,
-                "priceCurrency": "CAD"
+                "priceCurrency": "GBP"
               }))
             }
           }}

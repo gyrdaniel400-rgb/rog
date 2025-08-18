@@ -68,9 +68,6 @@ export const BookingConfirmationStep: React.FC<BookingConfirmationStepProps> = (
       }
     } catch (err) {
       setError('There was an error submitting your booking. Please try again or contact support.');
-      if (process.env.NODE_ENV === 'development') {
-        console.error('Booking submission error:', err);
-      }
     } finally {
       setIsSubmitting(false);
     }
