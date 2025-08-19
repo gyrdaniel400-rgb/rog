@@ -13,8 +13,6 @@ import { DetailedHTMLProps, ButtonHTMLAttributes, RefObject } from 'react';
  * Theme color definitions
  */
 export interface ThemeColors {
-  border: any;
-  light: string;
   primary: {
     50: string;
     100: string;
@@ -28,7 +26,7 @@ export interface ThemeColors {
     900: string;
     950: string;
   };
-  secondary: {
+  secondary?: {
     50: string;
     100: string;
     200: string;
@@ -41,8 +39,27 @@ export interface ThemeColors {
     900: string;
     950: string;
   };
+  neutral?: {
+    white: string;
+    ivory: string;
+    light: string;
+    gray: string;
+    dark: string;
+    darkGray: string;
+    black: string;
+    50: string;
+    100: string;
+    200: string;
+    300: string;
+    400: string;
+    500: string;
+    600: string;
+    700: string;
+    800: string;
+    900: string;
+  };
   background: {
-    light: Interpolation<ThemedStyledProps<Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "ref"> & { ref?: ((instance: HTMLButtonElement | null) => void) | RefObject<HTMLButtonElement> | null | undefined; } & { isSecondary?: boolean | undefined; }, DefaultTheme>>;
+    light?: string;
     50: string;
     100: string;
     200: string;
@@ -57,7 +74,7 @@ export interface ThemeColors {
     paper: string;
   };
   text: {
-    main: Interpolation<ThemedStyledProps<Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "ref"> & { ref?: ((instance: HTMLButtonElement | null) => void) | RefObject<HTMLButtonElement> | null | undefined; } & { isSecondary?: boolean | undefined; }, DefaultTheme>>;
+    main?: string;
     primary: string;
     secondary: string;
     tertiary: string;
@@ -65,17 +82,20 @@ export interface ThemeColors {
     dark: string;
     disabled: string;
   };
+  border?: {
+    light: string;
+  };
   white: string;
-  accent: {
-    main: Interpolation<ThemedStyledProps<Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "ref"> & { ref?: ((instance: HTMLButtonElement | null) => void) | RefObject<HTMLButtonElement> | null | undefined; } & { isSecondary?: boolean | undefined; }, DefaultTheme>>;
-    dark: Interpolation<ThemedStyledProps<Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "ref"> & { ref?: ((instance: HTMLButtonElement | null) => void) | RefObject<HTMLButtonElement> | null | undefined; } & { isSecondary?: boolean | undefined; }, DefaultTheme>>;
+  accent?: {
+    main?: string;
+    dark?: string;
     gold: string;
     copper: string;
     teal: string;
     lavender: string;
     rose: string;
   };
-  feedback: {
+  feedback?: {
     success: {
       light: string;
       main: string;
@@ -97,13 +117,13 @@ export interface ThemeColors {
       dark: string;
     };
   };
-  gradients: {
+  gradients?: {
     primary: string;
     secondary: string;
     light: string;
     gold: string;
   };
-  alpha: {
+  alpha?: {
     high: number;
     medium: number;
     low: number;
@@ -111,13 +131,13 @@ export interface ThemeColors {
     minimal: number;
     ultraLight: number;
   };
-  error: {
+  error?: {
     light: string;
     main: string;
     dark: string;
   };
-  divider: string;
-  success: {
+  divider?: string;
+  success?: {
     light: string;
     main: string;
     dark: string;
@@ -128,22 +148,22 @@ export interface ThemeColors {
  * Theme spacing definitions
  */
 export interface ThemeSpacing {
-  none: number;
-  xxxs: number;
-  xxs: number;
-  xs: number;
-  sm: number;
-  md: number;
-  lg: number;
-  xl: number;
-  xxl: number;
-  xxxl: number;
-  buttonPadding: number;
-  inputPadding: number;
-  cardPadding: number;
-  sectionPadding: number;
-  containerPadding: number;
-  rem: {
+  none?: number;
+  xxxs?: number;
+  xxs?: number;
+  xs?: number;
+  sm?: number;
+  md?: number;
+  lg?: number;
+  xl?: number;
+  xxl?: number;
+  xxxl?: number;
+  buttonPadding?: number;
+  inputPadding?: number;
+  cardPadding?: number;
+  sectionPadding?: number;
+  containerPadding?: number;
+  rem?: {
     none: string;
     xxxs: string;
     xxs: string;
@@ -155,7 +175,7 @@ export interface ThemeSpacing {
     xxl: string;
     xxxl: string;
   };
-  cssVar: {
+  cssVar?: {
     none: string;
     xxxs: string;
     xxs: string;
@@ -173,12 +193,12 @@ export interface ThemeSpacing {
  * Theme typography definitions
  */
 export interface ThemeTypography {
-  fontFamily: {
+  fontFamily?: {
     heading: string;
     body: string;
     mono: string;
   };
-  fontSize: {
+  fontSize?: {
     xs: number;
     sm: number;
     base: number;
@@ -186,7 +206,7 @@ export interface ThemeTypography {
     lg: number;
     xl: number;
     xxl: number;
-    rem: {
+    rem?: {
       xs: string;
       sm: string;
       base: string;
@@ -195,8 +215,9 @@ export interface ThemeTypography {
       xl: string;
       xxl: string;
     };
+    responsive?: any;
   };
-  fontWeight: {
+  fontWeight?: {
     light: number;
     regular: number;
     medium: number;
@@ -204,31 +225,31 @@ export interface ThemeTypography {
     bold: number;
     black: number;
   };
-  lineHeight: {
+  lineHeight?: {
     tight: number;
     base: number;
     relaxed: number;
     spacious: number;
   };
-  letterSpacing: {
+  letterSpacing?: {
     tight: string;
     normal: string;
     wide: string;
     wider: string;
     widest: string;
   };
-  textTransform: {
+  textTransform?: {
     uppercase: string;
     lowercase: string;
     capitalize: string;
     none: string;
   };
-  textDecoration: {
+  textDecoration?: {
     underline: string;
     lineThrough: string;
     none: string;
   };
-  fontStyle: {
+  fontStyle?: {
     normal: string;
     italic: string;
   };
@@ -238,45 +259,45 @@ export interface ThemeTypography {
  * Theme breakpoint definitions
  */
 export interface ThemeBreakpoints {
-  values: Record<BreakpointKey, number>;
-  up: (key: BreakpointKey) => string;
-  down: (key: BreakpointKey) => string;
-  between: (start: BreakpointKey, end: BreakpointKey) => string;
-  only: (key: BreakpointKey) => string;
-  custom: (minWidth: number) => string;
-  print: string;
-  hover: string;
-  reducedMotion: string;
-  prefersDark: string;
-  prefersLight: string;
+  values?: Record<BreakpointKey, number>;
+  up?: (key: BreakpointKey) => string;
+  down?: (key: BreakpointKey) => string;
+  between?: (start: BreakpointKey, end: BreakpointKey) => string;
+  only?: (key: BreakpointKey) => string;
+  custom?: (minWidth: number) => string;
+  print?: string;
+  hover?: string;
+  reducedMotion?: string;
+  prefersDark?: string;
+  prefersLight?: string;
   
   // Direct access to breakpoint values
-  xs: number;
-  sm: number;
-  md: number;
-  lg: number;
-  xl: number;
-  xxl: number;
+  xs?: number;
+  sm?: number;
+  md?: number;
+  lg?: number;
+  xl?: number;
+  xxl?: number;
 }
 
 /**
  * Theme radius definitions
  */
 export interface ThemeRadius {
-  none: number;
-  xs: number;
-  sm: number;
-  md: number;
-  lg: number;
-  xl: number;
-  circle: string;
-  button: number;
-  input: number;
-  card: number;
-  badge: number;
-  modal: number;
-  tooltip: number;
-  rem: {
+  none?: number;
+  xs?: number;
+  sm?: number;
+  md?: number;
+  lg?: number;
+  xl?: number;
+  circle?: string;
+  button?: number;
+  input?: number;
+  card?: number;
+  badge?: number;
+  modal?: number;
+  tooltip?: number;
+  rem?: {
     none: string;
     xs: string;
     sm: string;
@@ -285,7 +306,7 @@ export interface ThemeRadius {
     xl: string;
     circle: string;
   };
-  cssVar: {
+  cssVar?: {
     none: string;
     xs: string;
     sm: string;
@@ -394,7 +415,19 @@ export interface RecoveryOfficeTheme {
 
 // Extend the DefaultTheme from styled-components to use our custom theme
 declare module 'styled-components' {
-  export interface DefaultTheme extends RecoveryOfficeTheme {}
+  export interface DefaultTheme {
+    colors?: Partial<ThemeColors>;
+    spacing?: Partial<ThemeSpacing>;
+    typography?: Partial<ThemeTypography>;
+    breakpoints?: Partial<ThemeBreakpoints>;
+    radius?: Partial<ThemeRadius>;
+    shadows?: Partial<ThemeShadows>;
+    sacredGeometry?: Partial<ThemeSacredGeometry>;
+    mode?: 'light' | 'dark' | 'premium';
+    
+    // Allow any additional properties for flexibility
+    [key: string]: any;
+  }
 } 
 
 

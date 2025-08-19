@@ -37,13 +37,14 @@ export const lightTheme: RecoveryOfficeTheme = {
     primary: colors.BASE_COLORS.green,
     secondary: colors.BASE_COLORS.sage,
     background: {
+      light: colors.SEMANTIC_COLORS.background.secondary,
       50: colors.SEMANTIC_COLORS.background.brand,
       100: colors.SEMANTIC_COLORS.background.secondary,
       200: colors.SEMANTIC_COLORS.background.tertiary,
-      300: colors.BASE_COLORS.green[50] ?? 1,
-      400: colors.BASE_COLORS.green[100] ?? 1,
-      500: colors.BASE_COLORS.sage[50] ?? 1,
-      600: colors.BASE_COLORS.sage[100] ?? 1,
+      300: colors.BASE_COLORS.green[50] ?? '#F0F9FF',
+      400: colors.BASE_COLORS.green[100] ?? '#E0F2FE',
+      500: colors.BASE_COLORS.sage[50] ?? '#ECFDF5',
+      600: colors.BASE_COLORS.sage[100] ?? '#D1FAE5',
       700: colors.SEMANTIC_COLORS.background.dark,
       800: '#18231A',
       900: '#0F160F',
@@ -51,7 +52,11 @@ export const lightTheme: RecoveryOfficeTheme = {
       paper: colors.SEMANTIC_COLORS.background.brand,
     },
     white: '#FFFFFF',
+    border: {
+      light: colors.SEMANTIC_COLORS.border.light
+    },
     text: {
+      main: colors.SEMANTIC_COLORS.text.primary,
       primary: colors.SEMANTIC_COLORS.text.primary,
       secondary: colors.SEMANTIC_COLORS.text.secondary,
       tertiary: colors.SEMANTIC_COLORS.text.tertiary,
@@ -61,9 +66,11 @@ export const lightTheme: RecoveryOfficeTheme = {
     },
     divider: colors.SEMANTIC_COLORS.border.light,
     accent: {
-      gold: colors.BASE_COLORS.earth[500] ?? 1,
-      copper: colors.BASE_COLORS.sunrise[600] ?? 1,
-      teal: colors.BASE_COLORS.water[500] ?? 1,
+      main: colors.BASE_COLORS.earth[500] ?? '#D4AF37',
+      dark: colors.BASE_COLORS.earth[700] ?? '#B8860B',
+      gold: colors.BASE_COLORS.earth[500] ?? '#D4AF37',
+      copper: colors.BASE_COLORS.sunrise[600] ?? '#B87333',
+      teal: colors.BASE_COLORS.water[500] ?? '#008080',
       lavender: '#A992E2',
       rose: '#E27992'
     },
@@ -298,6 +305,7 @@ export const darkTheme: RecoveryOfficeTheme = {
   colors: {
     ...lightTheme.colors,
     background: {
+      light: '#1A2B1C',
       50: '#0F160F',
       100: '#18231A',
       200: '#1F2A21',
@@ -312,7 +320,11 @@ export const darkTheme: RecoveryOfficeTheme = {
       paper: '#1A2B1C',
     },
     white: '#E8F4EA',
+    border: {
+      light: '#3B443D'
+    },
     text: {
+      main: '#E8F4EA',
       primary: '#E8F4EA',
       secondary: '#B8D4BC',
       tertiary: '#8BB490',

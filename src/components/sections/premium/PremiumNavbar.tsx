@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef, Suspense } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import styled, { css } from 'styled-components';
 import { Link, useLocation } from 'react-router-dom';
 import { Container } from '../../../design-system/components/layout/Container';
 import { RecoveryOfficeLogo } from '../../branding';
-import LanguageSwitcher from '../../common/LanguageSwitcher';
+// LanguageSwitcher REMOVED - German-only website
 import { COMPANY_PROFILE_CA } from '../../../constants/companyProfile.ca';
 import { ThemeToggle } from '../../theme/ThemeToggle';
 
@@ -432,12 +432,7 @@ export const PremiumNavbar: React.FC = () => {
               <ThemeToggle showLabel={false} />
             </ThemeToggleWrapper>
             
-            {/* Language Switcher for Desktop */}
-            <LanguageSwitcherWrapper>
-              <Suspense fallback={<div>...</div>}>
-                <LanguageSwitcher />
-              </Suspense>
-            </LanguageSwitcherWrapper>
+            {/* Language Switcher REMOVED - German-only website */}
           </NavLinks>
 
           {/* Book Consultation CTA with translation */}
@@ -514,12 +509,7 @@ export const PremiumNavbar: React.FC = () => {
               <ThemeToggle showLabel={true} />
             </MobileThemeToggleWrapper>
             
-            {/* Language Switcher for Mobile */}
-            <MobileLanguageSwitcherWrapper>
-              <Suspense fallback={<div>Loading...</div>}>
-                <LanguageSwitcher />
-              </Suspense>
-            </MobileLanguageSwitcherWrapper>
+            {/* Language Switcher REMOVED - German-only website */}
           </MobileNavLinks>
           <MobileBookButton to="/booking" tabIndex={0} aria-label={t('navigation.bookConsultation', 'Book a Consultation')} onClick={() => setMobileOpen(false)}>
             {t('navigation.bookConsultation', 'Book Consultation')}
@@ -563,11 +553,4 @@ const MobileThemeToggleWrapper = styled.div`
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 `;
 
-const MobileLanguageSwitcherWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 16px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 16px;
-`; 
+// MobileLanguageSwitcherWrapper REMOVED - German-only website 

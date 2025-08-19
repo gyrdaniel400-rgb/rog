@@ -1,42 +1,61 @@
-functionsDirectory = "C:\\recovery-office\\netlify\\functions"
-functionsDirectoryOrigin = "config-v1"
+functionsDirectory = "C:\\recovery-office - german\\netlify\\functions"
+functionsDirectoryOrigin = "default"
 headersOrigin = "config"
 redirectsOrigin = "config"
-plugins = []
 
 [build]
-publish = "C:\\recovery-office\\build"
+publish = "C:\\recovery-office - german\\build"
 publishOrigin = "config"
 commandOrigin = "config"
-command = "npm run build"
-base = "C:\\recovery-office"
-functions = "C:\\recovery-office\\netlify\\functions"
+command = "npm run build:german"
+functions = "C:\\recovery-office - german\\netlify\\functions"
 
 [build.environment]
-NODE_VERSION = "18"
-NPM_VERSION = "8"
-SKIP_TYPESCRIPT_CHECK = "true"
-TSC_COMPILE_ON_ERROR = "true"
+NODE_VERSION = "18.17.0"
+GENERATE_SOURCEMAP = "false"
 CI = "false"
 DISABLE_ESLINT_PLUGIN = "true"
-PUBLIC_URL = "/"
+REACT_APP_COUNTRY = "DE"
+REACT_APP_LANGUAGE = "de"
+REACT_APP_CURRENCY = "EUR"
+REACT_APP_DOMAIN = "recovery-office.de"
 
 [build.processing]
-skip_processing = true
+skip_processing = false
 
 [build.processing.css]
+bundle = true
+minify = true
 
 [build.processing.html]
+pretty_urls = true
 
 [build.processing.images]
+compress = true
 
 [build.processing.js]
+bundle = true
+minify = true
 
 [build.services]
+
+[[edge_functions]]
+function = "geo-location"
+path = "/*"
 
 [functions]
 
 [functions."*"]
+
+[[plugins]]
+origin = "config"
+package = "@netlify/plugin-lighthouse"
+
+[plugins.inputs]
+
+[plugins.inputs.settings]
+preset = "desktop"
+locale = "de-DE"
 
 [[headers]]
 for = "/*"
@@ -49,24 +68,6 @@ Referrer-Policy = "strict-origin-when-cross-origin"
 Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://www.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com https://ssl.google-analytics.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tagmanager.google.com; img-src 'self' data: https: https://www.googletagmanager.com https://ssl.gstatic.com; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://recovery-office-backend-production.up.railway.app; font-src 'self' https://fonts.gstatic.com"
 
 [[headers]]
-for = "/assets/*"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable, public, max-age=31536000, immutable, public, max-age=31536000, immutable, public, max-age=31536000, immutable"
-Access-Control-Allow-Origin = "*, *"
-Content-Type = "text/javascript; charset=utf-8, text/css; charset=utf-8, font/woff2"
-
-[[headers]]
-for = "/*"
-
-[headers.values]
-X-Frame-Options = "DENY"
-X-Content-Type-Options = "nosniff"
-X-XSS-Protection = "1; mode=block"
-Referrer-Policy = "strict-origin-when-cross-origin"
-Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://www.googletagmanager.com https://tagmanager.google.com https://www.google-analytics.com https://ssl.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tagmanager.google.com; img-src 'self' data: https: https://www.googletagmanager.com https://ssl.gstatic.com https://www.googleadservices.com https://*.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://recovery-office-backend-production.up.railway.app; font-src 'self' https://fonts.gstatic.com"
-
-[[headers]]
 for = "/static/*"
 
 [headers.values]
@@ -77,58 +78,9 @@ Access-Control-Allow-Origin = "*"
 for = "/assets/*"
 
 [headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Access-Control-Allow-Origin = "*"
-
-[[headers]]
-for = "*.js"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Content-Type = "text/javascript; charset=utf-8"
-
-[[headers]]
-for = "*.css"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Content-Type = "text/css; charset=utf-8"
-
-[[headers]]
-for = "*.jpg"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Content-Type = "image/jpeg"
-
-[[headers]]
-for = "*.png"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Content-Type = "image/png"
-
-[[headers]]
-for = "*.svg"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Content-Type = "image/svg+xml"
-
-[[headers]]
-for = "*.webp"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Content-Type = "image/webp"
-
-[[headers]]
-for = "*.woff2"
-
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-Access-Control-Allow-Origin = "*"
-Content-Type = "font/woff2"
+Cache-Control = "public, max-age=31536000, immutable, public, max-age=31536000, immutable, public, max-age=31536000, immutable, public, max-age=31536000, immutable"
+Access-Control-Allow-Origin = "*, *"
+Content-Type = "text/javascript; charset=utf-8, text/css; charset=utf-8, font/woff2"
 
 [[headers]]
 for = "/locales/*"
@@ -137,69 +89,60 @@ for = "/locales/*"
 Cache-Control = "public, max-age=86400"
 Content-Type = "application/json; charset=utf-8"
 
-[[redirects]]
-from = "/api/*"
-to = "/.netlify/functions/:splat"
-status = 200.0
-force = false
+[[headers]]
+for = "/*"
 
-[redirects.query]
+[headers.values]
+Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.recovery-office.de"
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=()"
+Cache-Control = "public, max-age=31536000, immutable"
 
-[redirects.conditions]
+[[headers]]
+for = "/static/*"
 
-[redirects.headers]
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
 
-[[redirects]]
-from = "/api/services"
-to = "/.netlify/functions/services"
-status = 200.0
-force = false
+[[headers]]
+for = "*.js"
 
-[redirects.query]
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
 
-[redirects.conditions]
+[[headers]]
+for = "*.css"
 
-[redirects.headers]
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
 
-[[redirects]]
-from = "/api/clients"
-to = "/.netlify/functions/clients"
-status = 200.0
-force = false
+[[headers]]
+for = "/impressum"
 
-[redirects.query]
+[headers.values]
+X-Robots-Tag = "index, follow"
+Content-Language = "de-DE"
 
-[redirects.conditions]
+[[headers]]
+for = "/agb"
 
-[redirects.headers]
+[headers.values]
+X-Robots-Tag = "index, follow"
+Content-Language = "de-DE"
 
-[[redirects]]
-from = "/api/bookings"
-to = "/.netlify/functions/bookings"
-status = 200.0
-force = false
+[[headers]]
+for = "/datenschutz"
 
-[redirects.query]
-
-[redirects.conditions]
-
-[redirects.headers]
-
-[[redirects]]
-from = "/api/dashboard/*"
-to = "/.netlify/functions/dashboard"
-status = 200.0
-force = false
-
-[redirects.query]
-
-[redirects.conditions]
-
-[redirects.headers]
+[headers.values]
+X-Robots-Tag = "index, follow"
+Content-Language = "de-DE"
 
 [[redirects]]
-from = "/api/health"
-to = "/.netlify/functions/health"
+from = "/de/*"
+to = "/index.html"
 status = 200.0
 force = false
 
@@ -211,6 +154,42 @@ force = false
 
 [[redirects]]
 from = "/*"
+to = "/index.html"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/impressum"
+to = "/index.html"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/agb"
+to = "/index.html"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/datenschutz"
 to = "/index.html"
 status = 200.0
 force = false

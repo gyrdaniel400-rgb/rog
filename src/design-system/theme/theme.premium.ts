@@ -52,6 +52,7 @@ export const premiumTheme: RecoveryOfficeTheme = {
       900: '#111827'
     },
     background: {
+      light: PREMIUM_COLORS.SEMANTIC_COLORS.background.tertiary,
       50: PREMIUM_COLORS.SEMANTIC_COLORS.background.secondary,
       100: PREMIUM_COLORS.SEMANTIC_COLORS.background.tertiary,
       200: PREMIUM_COLORS.BASE_COLORS.gray[200],
@@ -66,7 +67,11 @@ export const premiumTheme: RecoveryOfficeTheme = {
       paper: PREMIUM_COLORS.SEMANTIC_COLORS.background.paper,
     },
     white: '#FFFFFF',
+    border: {
+      light: PREMIUM_COLORS.SEMANTIC_COLORS.border.light
+    },
     text: {
+      main: PREMIUM_COLORS.SEMANTIC_COLORS.text.primary,
       primary: PREMIUM_COLORS.SEMANTIC_COLORS.text.primary,
       secondary: PREMIUM_COLORS.SEMANTIC_COLORS.text.secondary,
       tertiary: PREMIUM_COLORS.SEMANTIC_COLORS.text.tertiary,
@@ -76,6 +81,8 @@ export const premiumTheme: RecoveryOfficeTheme = {
     },
     divider: PREMIUM_COLORS.SEMANTIC_COLORS.border.light,
     accent: {
+      main: PREMIUM_COLORS.BASE_COLORS.gold[500],
+      dark: PREMIUM_COLORS.BASE_COLORS.gold[700],
       gold: PREMIUM_COLORS.BASE_COLORS.gold[500],
       copper: PREMIUM_COLORS.BASE_COLORS.gold[600],
       teal: PREMIUM_COLORS.BASE_COLORS.forest[400],

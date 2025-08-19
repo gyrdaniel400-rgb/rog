@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { PHI } from '../../constants/sacred-geometry';
+import { Box } from '../../design-system/components/layout/Box';
+import { th, themeHelpers } from '../../utils/safeTheme';
 
 // Search container
-const SearchContainer = styled.div`
-  margin-bottom: ${PHI * 24}px;
+const SearchContainer = styled(Box)`
+  margin-bottom: 2rem;
 `;
 
 // Search form
@@ -21,19 +22,19 @@ const SearchInput = styled.input`
   padding: 14px 16px 14px 48px;
   border-radius: 30px;
   font-size: 1rem;
-  border: 2px solid ${props => props.theme.colors.border.light};
+  border: 2px solid ${themeHelpers.border('light')};
   background-color: white;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
   
   &:focus {
     outline: none;
-    border-color: ${props => props.theme.colors.primary[300]};
+    border-color: ${themeHelpers.primary(300)};
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   }
   
   &::placeholder {
-    color: ${props => props.theme.colors.text.secondary};
+    color: ${th.textSecondary};
   }
 `;
 
@@ -43,7 +44,7 @@ const SearchIcon = styled.div`
   top: 50%;
   left: 16px;
   transform: translateY(-50%);
-  color: ${props => props.theme.colors.text.secondary};
+  color: ${th.textSecondary};
 `;
 
 // Search button
@@ -53,7 +54,7 @@ const SearchButton = styled.button`
   right: 8px;
   transform: translateY(-50%);
   border: none;
-  background-color: ${props => props.theme.colors.primary[600]};
+  background-color: ${themeHelpers.primary(600)};
   color: white;
   padding: 8px 16px;
   border-radius: 20px;
@@ -63,12 +64,12 @@ const SearchButton = styled.button`
   transition: background-color 0.2s ease;
   
   &:hover {
-    background-color: ${props => props.theme.colors.primary[700]};
+    background-color: ${themeHelpers.primary(700)};
   }
   
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 2px ${props => props.theme.colors.primary[200]};
+    box-shadow: 0 0 0 2px ${themeHelpers.primary(200)};
   }
 `;
 

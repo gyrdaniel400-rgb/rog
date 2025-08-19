@@ -1,6 +1,6 @@
 // TODO: This file contains direct window access without SSR checks
 import * as React from 'react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 import styled from 'styled-components';
 
@@ -23,6 +23,7 @@ import { FlowerOfLife, OliveBranch } from '../../design-system/botanical';
 // Import sacred geometry constants
 import { PHI, PHI_INVERSE, SACRED_EASINGS } from '../../constants/sacred-geometry';
 import getFibonacciByIndex from '../../utils/getFibonacciByIndex';
+import { th } from '../../utils/safeTheme';
 
 // Blog post interface
 interface BlogPost {
@@ -150,7 +151,7 @@ const sampleBlogPosts: BlogPost[] = [
 const BlogPageContainer = styled.div`
   width: 100%;
   min-height: 100vh;
-  background-color: ${props => props.theme.colors.background[50]};
+  background-color: ${th.backgroundColor(50)};
   padding-top: ${getFibonacciByIndex(9)}px; // 34px
   padding-bottom: ${getFibonacciByIndex(11)}px; // 89px
 `;
@@ -176,11 +177,11 @@ const BlogFilters = styled.div`
 `;
 
 const FilterButton = styled.button<FilterButtonProps>`
-  background-color: ${({ $active, theme }) => 
-    $active ? theme.colors.primary[500] : 'transparent'};
-  color: ${({ $active, theme }) => 
-    $active ? theme.colors.white : theme.colors.text.primary};
-  border: 1px solid ${props => props.theme.colors.primary[500]};
+  background-color: ${({ $active }) => 
+    $active ? th.primaryColor(500) : 'transparent'};
+  color: ${({ $active }) => 
+    $active ? '#ffffff' : th.textPrimary};
+  border: 1px solid ${th.primaryColor(500)};
   border-radius: ${getFibonacciByIndex(3)}px; // 3px
   padding: ${getFibonacciByIndex(4)}px ${getFibonacciByIndex(6)}px; // 5px 8px
   font-size: ${16 / PHI}px; // ~9.9px
@@ -188,8 +189,8 @@ const FilterButton = styled.button<FilterButtonProps>`
   transition: all 0.3s cubic-bezier(${SACRED_EASINGS.standard.join(', ')});
   
   &:hover {
-    background-color: ${({ $active, theme }) => 
-      $active ? theme.colors.primary[600] : theme.colors.primary[50]};
+    background-color: ${({ $active }) => 
+      $active ? th.primaryColor(600) : th.primaryColor(50)};
   }
 `;
 
@@ -204,14 +205,14 @@ const SearchInput = styled.input`
   width: 100%;
   padding: ${getFibonacciByIndex(5)}px ${getFibonacciByIndex(7)}px; // 5px 13px
   padding-left: ${getFibonacciByIndex(8) + getFibonacciByIndex(5)}px; // 21px + 5px = 26px
-  border: 1px solid ${props => props.theme.colors.border};
+  border: 1px solid ${th.borderColor};
   border-radius: ${getFibonacciByIndex(3)}px; // 3px
   font-size: ${16 / PHI}px; // ~9.9px
   
   &:focus {
     outline: none;
-    border-color: ${props => props.theme.colors.primary[500]};
-    box-shadow: 0 0 0 ${getFibonacciByIndex(2)}px ${props => props.theme.colors.primary[200]};
+    border-color: ${th.primaryColor(500)};
+    box-shadow: 0 0 0 ${getFibonacciByIndex(2)}px ${th.primaryColor(200)};
   }
 `;
 
@@ -220,7 +221,7 @@ const SearchIcon = styled.span`
   left: ${getFibonacciByIndex(5)}px; // 5px
   top: 50%;
   transform: translateY(-50%);
-  color: ${props => props.theme.colors.text.tertiary};
+  color: ${th.textSecondary};
 `;
 
 const BlogGrid = styled.div`
@@ -267,8 +268,8 @@ const BlogContent = styled.div`
 
 const BlogCategory = styled.span`
   display: inline-block;
-  background-color: ${props => props.theme.colors.primary[100]};
-  color: ${props => props.theme.colors.primary[700]};
+  background-color: ${th.primaryColor(100)};
+  color: ${th.primaryColor(700)};
   padding: ${getFibonacciByIndex(2)}px ${getFibonacciByIndex(4)}px; // 2px 5px
   border-radius: ${getFibonacciByIndex(2)}px; // 2px
   font-size: ${16 / (PHI * PHI)}px; // ~6.1px
@@ -279,13 +280,13 @@ const BlogTitle = styled.h3`
   font-size: ${16 * PHI_INVERSE + 8}px; // ~18px
   margin-bottom: ${getFibonacciByIndex(4)}px; // 5px
   line-height: ${PHI};
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
 `;
 
 const BlogExcerpt = styled.p`
   font-size: ${16 / PHI}px; // ~9.9px
   line-height: ${PHI};
-  color: ${props => props.theme.colors.text.secondary};
+  color: ${th.textSecondary};
   margin-bottom: ${getFibonacciByIndex(6)}px; // 8px
   flex-grow: 1;
 `;
@@ -311,17 +312,17 @@ const AuthorInfo = styled.div`
 const AuthorName = styled.span`
   font-size: ${16 / (PHI * PHI)}px; // ~6.1px
   font-weight: 600;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
 `;
 
 const PublishDate = styled.span`
   font-size: ${16 / (PHI * PHI * PHI)}px; // ~3.8px
-  color: ${props => props.theme.colors.text.tertiary};
+  color: ${th.textSecondary};
 `;
 
 const ReadTime = styled.span`
   font-size: ${16 / (PHI * PHI * PHI)}px; // ~3.8px
-  color: ${props => props.theme.colors.text.tertiary};
+  color: ${th.textSecondary};
   margin-left: auto;
 `;
 
@@ -334,8 +335,8 @@ const BlogTags = styled.div`
 
 const BlogTag = styled.span`
   font-size: ${16 / (PHI * PHI * PHI)}px; // ~3.8px
-  color: ${props => props.theme.colors.text.tertiary};
-  background-color: ${props => props.theme.colors.background[100]};
+  color: ${th.textSecondary};
+  background-color: ${th.backgroundColor(100)};
   padding: ${getFibonacciByIndex(2)}px ${getFibonacciByIndex(3)}px; // 2px 3px
   border-radius: ${getFibonacciByIndex(2)}px; // 2px
 `;
@@ -350,16 +351,16 @@ const PaginationButton = styled.button<FilterButtonProps>`
   width: ${getFibonacciByIndex(7)}px; // 13px
   height: ${getFibonacciByIndex(7)}px; // 13px
   border-radius: 50%;
-  background-color: ${({ $active, theme }) => 
-    $active ? theme.colors.primary[500] : 'transparent'};
-  border: 1px solid ${props => props.theme.colors.primary[500]};
+  background-color: ${({ $active }) => 
+    $active ? th.primaryColor(500) : 'transparent'};
+  border: 1px solid ${th.primaryColor(500)};
   margin: 0 ${getFibonacciByIndex(3)}px; // 3px
   cursor: pointer;
   transition: all 0.3s cubic-bezier(${SACRED_EASINGS.standard.join(', ')});
   
   &:hover {
-    background-color: ${({ $active, theme }) => 
-      $active ? theme.colors.primary[600] : theme.colors.primary[50]};
+    background-color: ${({ $active }) => 
+      $active ? th.primaryColor(600) : th.primaryColor(50)};
   }
 `;
 

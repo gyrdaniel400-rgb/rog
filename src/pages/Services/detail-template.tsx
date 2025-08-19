@@ -10,6 +10,7 @@ import { Container } from '../../design-system/components/layout/Container';
 import { Grid, GridItem } from '../../design-system/components/layout/Grid';
 import { Button } from '../../design-system/components/button/Button';
 import Card from '../../design-system/components/data-display/Card';
+import { th } from '../../utils/safeTheme';
 
 // Define accordion types
 interface AccordionProps {
@@ -109,7 +110,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({
 
 // Service detail page header
 const ServiceHeader = styled.div`
-  background-color: ${props => props.theme.colors.primary};
+  background-color: ${th.primaryColor()};
   color: white;
   padding: 6rem 0 4rem;
   position: relative;
@@ -149,7 +150,7 @@ const ServiceHeaderImage = styled.div`
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(to right, ${props => props.theme.colors.primary}, transparent);
+    background: linear-gradient(to right, ${th.primaryColor()}, transparent);
   }
   
   img {
@@ -178,7 +179,7 @@ const StepNumber = styled.div`
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: ${props => props.theme.colors.primary};
+  background-color: ${th.primaryColor()};
   color: white;
   display: flex;
   align-items: center;
@@ -196,7 +197,7 @@ const StepContent = styled.div`
 const StepTitle = styled.h3`
   font-size: 1.25rem;
   margin: 0 0 0.75rem;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
 `;
 
 // Benefits section
@@ -222,13 +223,13 @@ const BenefitIcon = styled.div`
   width: 60px;
   height: 60px;
   margin-bottom: 1.5rem;
-  color: ${props => props.theme.colors.primary};
+  color: ${th.primaryColor()};
 `;
 
 const BenefitTitle = styled.h3`
   font-size: 1.25rem;
   margin: 0 0 1rem;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
 `;
 
 // Pricing section
@@ -242,7 +243,7 @@ const PricingCard = styled.div`
   border-radius: 8px;
   padding: 2.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border: 1px solid ${props => props.theme.colors.border};
+  border: 1px solid ${th.borderColor};
   text-align: center;
 `;
 
@@ -254,7 +255,7 @@ const PricingTitle = styled.h3`
 const PricingRate = styled.div`
   font-size: 2.5rem;
   font-weight: 700;
-  color: ${props => props.theme.colors.primary};
+  color: ${th.primaryColor()};
   margin: 1.5rem 0;
 `;
 
@@ -265,7 +266,7 @@ const PricingFeature = styled.div`
   
   svg {
     margin-right: 0.75rem;
-    color: ${props => props.theme.colors.primary};
+    color: ${th.primaryColor()};
   }
 `;
 
@@ -319,7 +320,7 @@ const CardContent = styled.div`
 const CardTitle = styled.h3`
   font-size: 1.25rem;
   margin: 0 0 0.75rem;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
 `;
 
 interface ServiceDetailProps {

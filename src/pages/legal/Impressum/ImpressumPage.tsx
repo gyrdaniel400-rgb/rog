@@ -12,12 +12,13 @@ import DynamicSEO from '../../../components/SEO/DynamicSEO';
 import { COMPANY_PROFILE_DE, GERMAN_CONTACT_INFO } from '../../../constants/companyProfile.de';
 import { COMPANY_PROFILE_CA } from '../../../constants/companyProfile.ca';
 import { PHI } from '../../../constants/sacred-geometry';
+import { th } from '../../../utils/safeTheme';
 
 // Styled Components
 const ImpressumContainer = styled.div`
   min-height: 100vh;
   padding: ${PHI * 16}px ${PHI * 8}px;
-  background-color: ${props => props.theme.colors.background[50]};
+  background-color: ${th.backgroundColor(50)};
 `;
 
 const ContentWrapper = styled.div`
@@ -33,19 +34,19 @@ const PageHeader = styled.header`
   text-align: center;
   margin-bottom: ${PHI * 24}px;
   padding-bottom: ${PHI * 16}px;
-  border-bottom: 2px solid ${props => props.theme.colors.primary[500]};
+  border-bottom: 2px solid ${th.primaryColor(500)};
 `;
 
 const PageTitle = styled.h1`
   font-size: 2.5rem;
   font-weight: 700;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
   margin-bottom: ${PHI * 8}px;
 `;
 
 const PageSubtitle = styled.p`
   font-size: 1.1rem;
-  color: ${props => props.theme.colors.text.secondary};
+  color: ${th.textSecondary};
   font-weight: 500;
 `;
 
@@ -60,9 +61,9 @@ const LegalSection = styled.section`
 const SectionTitle = styled.h2`
   font-size: 1.5rem;
   font-weight: 600;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
   margin-bottom: ${PHI * 10}px;
-  border-left: 4px solid ${props => props.theme.colors.primary[500]};
+  border-left: 4px solid ${th.primaryColor(500)};
   padding-left: ${PHI * 8}px;
 `;
 
@@ -79,15 +80,15 @@ const ContactGrid = styled.div`
 
 const ContactCard = styled.div`
   padding: ${PHI * 12}px;
-  background-color: ${props => props.theme.colors.background[100]};
+  background-color: ${th.backgroundColor(100)};
   border-radius: 8px;
-  border: 1px solid ${props => props.theme.colors.background[300]};
+  border: 1px solid ${th.backgroundColor(300)};
 `;
 
 const ContactTitle = styled.h3`
   font-size: 1.1rem;
   font-weight: 600;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
   margin-bottom: ${PHI * 6}px;
 `;
 
@@ -96,7 +97,7 @@ const ContactInfo = styled.div`
   
   p {
     margin-bottom: ${PHI * 4}px;
-    color: ${props => props.theme.colors.text.secondary};
+    color: ${th.textSecondary};
     
     &:last-child {
       margin-bottom: 0;
@@ -104,14 +105,14 @@ const ContactInfo = styled.div`
   }
   
   strong {
-    color: ${props => props.theme.colors.text.primary};
+    color: ${th.textPrimary};
     font-weight: 600;
   }
 `;
 
 const LegalText = styled.div`
   line-height: 1.7;
-  color: ${props => props.theme.colors.text.secondary};
+  color: ${th.textSecondary};
   
   p {
     margin-bottom: ${PHI * 10}px;
@@ -122,12 +123,12 @@ const LegalText = styled.div`
   }
   
   strong {
-    color: ${props => props.theme.colors.text.primary};
+    color: ${th.textPrimary};
     font-weight: 600;
   }
   
   a {
-    color: ${props => props.theme.colors.primary[600]};
+    color: ${th.primaryColor(600)};
     text-decoration: none;
     font-weight: 500;
     
@@ -138,8 +139,8 @@ const LegalText = styled.div`
 `;
 
 const DisclaimerBox = styled.div`
-  background-color: ${props => props.theme.colors.background[100]};
-  border-left: 4px solid ${props => props.theme.colors.primary[500]};
+  background-color: ${th.backgroundColor(100)};
+  border-left: 4px solid ${th.primaryColor(500)};
   padding: ${PHI * 12}px;
   margin-top: ${PHI * 16}px;
   border-radius: 4px;
@@ -157,8 +158,8 @@ const LastUpdated = styled.div`
   text-align: center;
   margin-top: ${PHI * 20}px;
   padding-top: ${PHI * 16}px;
-  border-top: 1px solid ${props => props.theme.colors.background[300]};
-  color: ${props => props.theme.colors.text.secondary};
+  border-top: 1px solid ${th.backgroundColor(300)};
+  color: ${th.textSecondary};
   font-size: 0.9rem;
 `;
 

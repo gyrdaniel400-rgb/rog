@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { PHI } from '../../constants/sacred-geometry';
 import { formatDate } from '../../utils/formatDate';
 import { BlogArticle } from './types';
+import { th, themeHelpers } from '../../utils/safeTheme';
 
 // Card container
 const CardContainer = styled(motion.article)`
@@ -51,7 +52,7 @@ const CategoryTag = styled.span`
   top: 16px;
   left: 16px;
   padding: 6px 12px;
-  background-color: ${props => props.theme.colors.primary[600]};
+  background-color: ${themeHelpers.primary(600)};
   color: white;
   font-size: 0.75rem;
   font-weight: 500;
@@ -72,7 +73,7 @@ const CardMeta = styled.div`
   display: flex;
   align-items: center;
   margin-bottom: ${PHI * 8}px;
-  color: ${props => props.theme.colors.text.secondary};
+  color: ${th.textSecondary};
   font-size: 0.85rem;
 `;
 
@@ -92,14 +93,14 @@ const CardTitle = styled.h3`
   font-weight: 600;
   margin: 0 0 ${PHI * 10}px;
   line-height: 1.4;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
   
   a {
     color: inherit;
     text-decoration: none;
     
     &:hover {
-      color: ${props => props.theme.colors.primary[600]};
+      color: ${themeHelpers.primary(600)};
     }
   }
 `;
@@ -108,7 +109,7 @@ const CardTitle = styled.h3`
 const CardExcerpt = styled.p`
   font-size: 0.95rem;
   line-height: 1.6;
-  color: ${props => props.theme.colors.text.secondary};
+  color: ${th.textSecondary};
   margin: 0 0 ${PHI * 16}px;
   flex-grow: 1;
 `;
@@ -117,7 +118,7 @@ const CardExcerpt = styled.p`
 const ReadMoreLink = styled(Link)`
   font-size: 0.9rem;
   font-weight: 500;
-  color: ${props => props.theme.colors.primary[600]};
+  color: ${themeHelpers.primary(600)};
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -129,7 +130,7 @@ const ReadMoreLink = styled(Link)`
   }
   
   &:hover {
-    color: ${props => props.theme.colors.primary[700]};
+    color: ${themeHelpers.primary(700)};
     
     svg {
       transform: translateX(4px);
@@ -143,7 +144,7 @@ const AuthorInfo = styled.div`
   align-items: center;
   margin-top: ${PHI * 16}px;
   padding-top: ${PHI * 16}px;
-  border-top: 1px solid ${props => props.theme.colors.border.light};
+  border-top: 1px solid ${themeHelpers.border('light')};
 `;
 
 const AuthorAvatar = styled.div`
@@ -163,7 +164,7 @@ const AuthorAvatar = styled.div`
 const AuthorName = styled.span`
   font-size: 0.9rem;
   font-weight: 500;
-  color: ${props => props.theme.colors.text.primary};
+  color: ${th.textPrimary};
 `;
 
 // Icons
@@ -190,7 +191,6 @@ interface ArticleCardProps {
 
 const ArticleCard: React.FC<ArticleCardProps> = ({ article, delay = 0 }) => {
   const {
-    id,
     title,
     slug,
     excerpt,
